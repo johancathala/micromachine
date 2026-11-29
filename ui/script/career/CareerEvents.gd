@@ -47,9 +47,8 @@ func _ready() -> void:
 		reward_label.text = ""
 		start_button.disabled = true
 
-	previous_button.pressed.connect(_move_selection.bind(-1))
+	back_button.pressed.connect(func(): NavigationManager.go("MainMenu"))
 	next_button.pressed.connect(_move_selection.bind(1))
-	back_button.pressed.connect(func(): NavigationManager.go("CareerHome"))
 	start_button.pressed.connect(_start_event)
 	_refresh_event()
 	focus_manager.set_horizontal_navigation([
@@ -246,3 +245,6 @@ func _start_event() -> void:
 	config.build_participants()
 	GameManager.set_pending_race_config(config)
 	NavigationManager.go("CarSelection")
+
+func _on_back_pressed() -> void:
+	NavigationManager.go_back_menu()

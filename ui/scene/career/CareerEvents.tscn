@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cdekdmdcjaeog"]
 
-[ext_resource type="Script" path="res://ui/script/career/CareerEvents.gd" id="1"]
-[ext_resource type="Script" path="res://ui/script/MenuFocusManager.gd" id="2"]
+[ext_resource type="Script" uid="uid://u58326arof15" path="res://ui/script/career/CareerEvents.gd" id="1"]
+[ext_resource type="Script" uid="uid://cevjm5wtehw21" path="res://ui/script/MenuFocusManager.gd" id="2"]
 
 [sub_resource type="SystemFont" id="SystemFont"]
 font_names = PackedStringArray("Impact")
@@ -10,7 +10,7 @@ font_names = PackedStringArray("Impact")
 default_font = SubResource("SystemFont")
 default_font_size = 30
 
-[node name="CareerEvents" type="Control"]
+[node name="CareerEvents" type="Control" unique_id=2061690798]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ grow_vertical = 2
 theme = SubResource("Theme")
 script = ExtResource("1")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1231300904]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.36862746, 0.5058824, 1, 1)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1916666699]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,81 +41,100 @@ offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1863578183]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Header" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Header" type="HBoxContainer" parent="Margin/VBox" unique_id=1851233375]
 layout_mode = 2
 
-[node name="CareerName" type="Label" parent="Margin/VBox/Header"]
+[node name="CareerName" type="Label" parent="Margin/VBox/Header" unique_id=1628938298]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 44
+text = "Nom"
 
-[node name="Progress" type="Label" parent="Margin/VBox/Header"]
+[node name="Progress" type="Label" parent="Margin/VBox/Header" unique_id=1716150888]
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
+text = "Progression"
 horizontal_alignment = 2
 
-[node name="EventTitle" type="Label" parent="Margin/VBox"]
+[node name="EventTitle" type="Label" parent="Margin/VBox" unique_id=1366246074]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 58
+text = "Title"
 horizontal_alignment = 1
 vertical_alignment = 2
-autowrap_mode = 3
 
-[node name="Details" type="Label" parent="Margin/VBox"]
+[node name="Details" type="Label" parent="Margin/VBox" unique_id=734665704]
 layout_mode = 2
+size_flags_vertical = 6
 theme_override_font_sizes/font_size = 32
+text = "Detail"
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Attempt" type="Label" parent="Margin/VBox"]
+[node name="Attempt" type="Label" parent="Margin/VBox" unique_id=1848278461]
 layout_mode = 2
+size_flags_vertical = 6
 theme_override_font_sizes/font_size = 30
+text = "Attempt"
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Reward" type="Label" parent="Margin/VBox"]
+[node name="Reward" type="Label" parent="Margin/VBox" unique_id=468872966]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 0.84, 0.31, 1)
 theme_override_font_sizes/font_size = 30
+text = "Reward"
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Navigation" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Navigation" type="HBoxContainer" parent="Margin/VBox" unique_id=212051264]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="PreviousButton" type="Button" parent="Margin/VBox/Navigation"]
+[node name="PreviousButton" type="Button" parent="Margin/VBox/Navigation" unique_id=382385412]
 layout_mode = 2
 text = "◀"
 
-[node name="EventNumber" type="Label" parent="Margin/VBox/Navigation"]
-layout_mode = 2
+[node name="EventNumber" type="Label" parent="Margin/VBox/Navigation" unique_id=648831703]
 custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
 horizontal_alignment = 1
 
-[node name="NextButton" type="Button" parent="Margin/VBox/Navigation"]
+[node name="NextButton" type="Button" parent="Margin/VBox/Navigation" unique_id=1502661221]
 layout_mode = 2
 text = "▶"
 
-[node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="Margin/VBox" unique_id=75732987]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 32
+alignment = 1
 
-[node name="BackButton" type="Button" parent="Margin/VBox/Buttons" groups=["audio_back"]]
+[node name="BackButton" type="Button" parent="Margin/VBox/Buttons" unique_id=1937793655 groups=["audio_back"]]
 layout_mode = 2
-text = "MES CARRIÈRES"
+size_flags_horizontal = 3
+text = "MENU PRINCIPAL"
 
-[node name="StartButton" type="Button" parent="Margin/VBox/Buttons" groups=["audio_confirm"]]
+[node name="Control" type="Control" parent="Margin/VBox/Buttons" unique_id=1193358522]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartButton" type="Button" parent="Margin/VBox/Buttons" unique_id=387300366 groups=["audio_confirm"]]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "CHOISIR CETTE ÉPREUVE"
 
-[node name="MenuFocusManager" type="Node" parent="."]
+[node name="Control2" type="Control" parent="Margin/VBox/Buttons" unique_id=1165084197]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control3" type="Control" parent="Margin/VBox/Buttons" unique_id=1856442869]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MenuFocusManager" type="Node" parent="." unique_id=665709316]
 script = ExtResource("2")
 initial_focus_path = NodePath("../Margin/VBox/Buttons/StartButton")

@@ -3,8 +3,8 @@ extends Control
 const CAREER_CATALOG = preload("res://ui/script/career/CareerCatalog.gd")
 
 @onready var careers_list: VBoxContainer = $Margin/VBox/CareersScroll/Careers
-@onready var new_career_button: Button = $Margin/VBox/NewCareerButton
-@onready var back_button: Button = $Margin/VBox/BackButton
+@onready var new_career_button: Button = $Margin/VBox/HBox/NewCareerButton
+@onready var back_button: Button = $Margin/VBox/HBox/BackButton
 @onready var focus_manager: MenuFocusManager = $MenuFocusManager
 
 
