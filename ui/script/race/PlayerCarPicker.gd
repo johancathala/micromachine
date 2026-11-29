@@ -136,6 +136,14 @@ func setup(index: int, player_number: int, participant: Dictionary, stats: Array
 	_status = _label(box, "", 26, Color.WHITE)
 
 
+func set_nickname_editable(editable: bool) -> void:
+	_nickname.editable = editable
+	_nickname.focus_mode = Control.FOCUS_ALL if editable else Control.FOCUS_NONE
+
+	if not editable and _nickname.has_focus():
+		_nickname.release_focus()
+
+
 ## Met à jour l'affichage (voiture, couleur, barres, état prêt).
 ## Voiture verrouillée : aperçu en silhouette noire et sélection refusée.
 func refresh(

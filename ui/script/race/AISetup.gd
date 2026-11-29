@@ -58,7 +58,7 @@ func _ready() -> void:
 		race_config = RaceConfig.new()
 		race_config.mode = GameManager.GameMode.SINGLE_RACE
 
-	cars = CarCatalog.get_cars()
+	cars = SaveManager.get_unlocked_cars()
 	colors = ColorCatalog.get_colors()
 	_sanitize_slots()
 
@@ -207,7 +207,7 @@ func _available_drivers(level: int) -> Array[Dictionary]:
 ## reste modifiable sans restriction ensuite.
 func _ai_car_pool() -> Array[CarDefinition]:
 	var group := CarCatalog.highest_group(_human_car_ids())
-	var pool := CarCatalog.get_cars_in_group(group)
+	var pool := SaveManager.get_unlocked_cars_in_group(group)
 
 	if pool.is_empty():
 		return cars

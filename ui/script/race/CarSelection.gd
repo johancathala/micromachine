@@ -45,11 +45,15 @@ func _ready() -> void:
 
 	race_config.build_participants()
 
-	cars = CarCatalog.get_cars()
+	cars = (
+		CarCatalog.get_cars_in_group(race_config.career_group)
+		if race_config.is_career()
+		else CarCatalog.get_cars()
+	)
 	colors = ColorCatalog.get_colors()
 
 	_setup_stat_maxima()
-	start_button.text = "IA ›" if race_config.allows_ai() else "CIRCUIT ›"
+	start_button.text = "IA ›" if race_config.allows_ai() and not race_config.is_career() else "CIRCUIT ›"
 
 	start_button.pressed.connect(_on_start_pressed)
 	back_button.pressed.connect(_on_back_pressed)
@@ -127,6 +131,7 @@ func _rebuild_pickers() -> void:
 		var picker := PlayerCarPicker.new()
 		grid.add_child(picker)
 		picker.setup(index, player_number, race_config.participants[index], STATS)
+		picker.set_nickname_editable(not race_config.is_career())
 		picker.car_step_requested.connect(_on_picker_car_step)
 		picker.color_step_requested.connect(_on_picker_color_step)
 		picker.ready_toggled.connect(_on_picker_ready_toggled)
@@ -191,7 +196,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _max_players() -> int:
-	return 1 if race_config.is_time_trial() else RaceConfig.MAX_HUMAN_PLAYERS
+	return 1 if race_config.is_time_trial() or race_config.is_career() else RaceConfig.MAX_HUMAN_PLAYERS
 
 
 func _join(device_type: String, device_id: int) -> void:
@@ -243,6 +248,9 @@ func _on_lobby_gamepad_disconnected(device_id: int) -> void:
 
 
 func _on_picker_nickname(picker: PlayerCarPicker, nickname: String) -> void:
+	if race_config.is_career():
+		return
+
 	var participant := race_config.participants[picker.participant_index]
 	participant["nickname"] = nickname
 	race_config.participants[picker.participant_index] = participant
@@ -286,7 +294,14 @@ func _refresh_pickers() -> void:
 ## Vrai si la voiture est débloquée : seule une voiture débloquée peut
 ## être validée (les autres restent consultables).
 func _is_car_selectable(car_id: String) -> bool:
-	return CarCatalog.has_car(car_id) and SaveManager.is_car_unlocked(car_id)
+	if (
+		not CarCatalog.has_car(car_id)
+		or not SaveManager.is_car_unlocked(car_id, race_config.career_id)
+	):
+		return false
+
+	var car := CarCatalog.get_car(car_id)
+	return not race_config.is_career() or car.group == race_config.career_group
 
 
 ## Vrai si la voiture du joueur est validable (débloquée).
@@ -297,7 +312,11 @@ func _picker_car_selectable(picker: PlayerCarPicker) -> bool:
 
 
 func _default_car_id() -> String:
-	var unlocked := SaveManager.get_unlocked_cars()
+	var unlocked: Array[CarDefinition] = (
+		SaveManager.get_unlocked_cars_in_group(race_config.career_group, race_config.career_id)
+		if race_config.is_career()
+		else SaveManager.get_unlocked_cars()
+	)
 
 	if not unlocked.is_empty():
 		return unlocked[0].id
@@ -549,10 +568,18 @@ func _on_start_pressed() -> void:
 	race_config.build_participants()
 	GameManager.set_pending_race_config(race_config.duplicate_config())
 	# IA (course classique), puis circuit et réglages.
-	NavigationManager.go("AISetup" if race_config.allows_ai() else "RaceSetup")
+	NavigationManager.go(
+		"RaceSetup" if race_config.is_career()
+		else ("AISetup" if race_config.allows_ai() else "RaceSetup")
+	)
 
 
 func _on_back_pressed() -> void:
+	if race_config.is_career():
+		GameManager.clear_pending_race_config()
+		NavigationManager.go("CareerEvents")
+		return
+
 	# Retour au mode de jeu en gardant les joueurs et leurs voitures.
 	GameManager.set_pending_race_config(race_config.duplicate_config())
 	NavigationManager.go("RaceModeSelect")

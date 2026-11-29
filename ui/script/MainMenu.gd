@@ -42,7 +42,7 @@ func _on_single_race_pressed() -> void:
 	NavigationManager.go("RaceModeSelect")
 
 func _on_championship_pressed() -> void:
-	NavigationManager.go("ChampionshipSetup")
+	NavigationManager.go("CareerHome")
 
 func _on_leaderboards_pressed() -> void:
 	NavigationManager.go("BestTimes")

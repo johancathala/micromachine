@@ -10,6 +10,7 @@ const CHAMPIONSHIP_POINTS := [10, 8, 6, 5, 4, 3, 2, 1]
 
 var pending_race_config: RaceConfig = null
 var active_race_config: RaceConfig = null
+var active_career_id: String = ""
 var last_race_results: Array[Dictionary] = []
 # Contre-la-montre : tours valides de la session, avec leur
 # enregistrement (GhostManager), à garder en médailles.
@@ -57,11 +58,19 @@ func start_race() -> bool:
 		push_error("GameManager : la configuration de course est invalide.")
 		return false
 
+	if not SaveManager.is_track_unlocked(
+		int(pending_race_config.track.get("id", -1)),
+		pending_race_config.career_id
+	):
+		push_error("GameManager : le circuit sélectionné est verrouillé.")
+		return false
+
 	if not pending_race_config.is_car_selection_valid():
 		push_error("GameManager : sélection des voitures invalide.")
 		return false
 
 	active_race_config = pending_race_config.duplicate_config()
+	active_race_config.race_completed = false
 	pending_race_config = null
 
 	return true
@@ -98,6 +107,7 @@ func record_championship_race_results() -> bool:
 				"participant_id": int(result["participant_id"]),
 				"nickname": String(result.get("nickname", "?")),
 				"car_name": String(result.get("car_name", "")),
+				"car_id": String(result.get("car_id", "")),
 				"is_ai": bool(result.get("is_ai", false)),
 				"points": 0,
 				"last_race_points": 0,
@@ -129,6 +139,7 @@ func record_championship_race_results() -> bool:
 
 		standing["nickname"] = String(result.get("nickname", standing.get("nickname", "?")))
 		standing["car_name"] = String(result.get("car_name", standing.get("car_name", "")))
+		standing["car_id"] = String(result.get("car_id", standing.get("car_id", "")))
 		standing["last_race_points"] = points
 		standing["last_race_position"] = position
 		standing["points"] = int(standing.get("points", 0)) + points
@@ -213,9 +224,14 @@ func start_single_race(config: RaceConfig) -> bool:
 	if not config.is_valid():
 		return false
 
+	if not SaveManager.is_track_unlocked(int(config.track.get("id", -1)), config.career_id):
+		push_error("GameManager : le circuit sélectionné est verrouillé.")
+		return false
+
 	config.mode = GameMode.SINGLE_RACE
 
 	active_race_config = config
+	active_race_config.race_completed = false
 	pending_race_config = null
 
 	return true

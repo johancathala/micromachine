@@ -9,7 +9,6 @@ script = ExtResource("1_8toe7")
 id = "clio"
 display_name = "Clio 3"
 description = "La voiture à ta daronne."
-unlocked_by_default = true
 model_scene = ExtResource("1_28tia")
 preview_texture = ExtResource("2_6m27u")
 engine_force = 1000.0

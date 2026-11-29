@@ -10,7 +10,6 @@ id = "gti"
 display_name = "GTI"
 description = "Allez montez les neuveux !"
 group = "B"
-unlocked_by_default = true
 model_scene = ExtResource("1_6dtp7")
 preview_texture = ExtResource("2_naveh")
 engine_force = 1721.0

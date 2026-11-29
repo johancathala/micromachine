@@ -10,7 +10,6 @@ id = "f1"
 display_name = "Formule 1"
 description = "Monoplace : la plus rapide et la plus collée à la piste, mais nerveuse et fragile au freinage tardif."
 group = "S"
-unlocked_by_default = true
 model_scene = ExtResource("1_ib4y0")
 preview_texture = ExtResource("2_ib4y0")
 engine_force = 3400.0

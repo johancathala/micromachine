@@ -10,7 +10,6 @@ id = "pompier"
 display_name = "Pompier"
 description = "Une Dacia réquisitionnée par les pompiers. Elle éteint les feux, pas les chronos."
 group = "C"
-unlocked_by_default = true
 model_scene = ExtResource("1_l14el")
 preview_texture = ExtResource("2_l14el")
 collision_size = Vector2(82, 288)

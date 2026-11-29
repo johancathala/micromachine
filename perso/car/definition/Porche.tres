@@ -10,7 +10,6 @@ id = "porche"
 display_name = "Porche"
 description = "Arrête de t'la péter"
 group = "A"
-unlocked_by_default = true
 model_scene = ExtResource("1_oo7at")
 preview_texture = ExtResource("2_brd3v")
 engine_force = 3058.0

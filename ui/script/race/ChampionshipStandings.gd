@@ -35,6 +35,7 @@ func _ready() -> void:
 	var race_count: int = race_config.championship_tracks.size()
 	var track_name := String(race_config.track.get("name", "?"))
 	var is_final: bool = race_number >= race_count
+	var career_summary := ""
 
 	title_label.text = "RÉSULTAT DU CHAMPIONNAT" if is_final else "CLASSEMENT DU CHAMPIONNAT"
 	subtitle_label.text = "Après la course %d/%d — %s" % [
@@ -45,6 +46,8 @@ func _ready() -> void:
 	champion_label.visible = is_final
 	continue_button.visible = not is_final
 	main_menu_button.text = "TERMINER LE CHAMPIONNAT" if is_final else "QUITTER LE CHAMPIONNAT"
+	if race_config.is_career() and is_final:
+		main_menu_button.text = "RETOUR À LA CARRIÈRE"
 
 	if is_final:
 		var champion: Dictionary = standings[0]
@@ -52,6 +55,36 @@ func _ready() -> void:
 			String(champion.get("nickname", "?")),
 			int(champion.get("points", 0))
 		]
+
+		if race_config.is_career():
+			var player_position := 0
+			var player_car_id := ""
+
+			for i in range(standings.size()):
+				if not bool(standings[i].get("is_ai", false)):
+					player_position = i + 1
+					player_car_id = String(standings[i].get("car_id", ""))
+					break
+
+			if player_position > 0:
+				var outcome: Dictionary = SaveManager.record_career_event_result(
+					race_config.career_id,
+					race_config.career_event_id,
+					player_position,
+					player_car_id
+				)
+				career_summary = (
+					"Épreuve carrière remportée !"
+					if bool(outcome.get("won", false))
+					else "Épreuve carrière non remportée — elle pourra être retentée."
+				)
+
+				for reward in outcome.get("rewards", []):
+					career_summary += "\n" + String(reward)
+			else:
+				push_error("ChampionshipStandings : joueur carrière absent du classement.")
+
+			champion_label.text += "\n" + career_summary
 
 	_build_standings(standings)
 	_set_focus()
@@ -129,5 +162,10 @@ func _on_continue_pressed() -> void:
 
 
 func _on_main_menu_pressed() -> void:
+	var race_config: RaceConfig = GameManager.get_active_race_config()
 	GameManager.clear_active_race()
-	NavigationManager.go("MainMenu")
+
+	if race_config != null and race_config.is_career():
+		NavigationManager.go("CareerEvents")
+	else:
+		NavigationManager.go("MainMenu")

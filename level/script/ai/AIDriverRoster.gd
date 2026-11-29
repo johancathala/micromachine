@@ -36,7 +36,7 @@ const DRIVERS := [
 	{"id": "alain_prout", "name": "Alain Prout", "level": LEVEL_EXPERT, "style": "tacticien"},
 	{"id": "fernando_au_lonzo", "name": "Fernando Au Lonzo", "level": LEVEL_EXPERT, "style": "opportuniste"},
 	{"id": "ayrton_sauna", "name": "Ayrton Sauna", "level": LEVEL_EXPERT, "style": "spectaculaire"},
-	{"id": "juan_manuel_fangio", "name": "Juan Manuel Fangio", "level": LEVEL_EXPERT, "style": "imprevisible"},
+	{"id": "Auriz_vatonnem", "name": "Auriz VatonNem", "level": LEVEL_EXPERT, "style": "imprevisible"},
 	# Moyen.
 	{"id": "william_toulouse", "name": "William Toulouse", "level": LEVEL_MEDIUM, "style": "equilibre"},
 	{"id": "yanis", "name": "Yanis", "level": LEVEL_MEDIUM, "style": "prudent"},

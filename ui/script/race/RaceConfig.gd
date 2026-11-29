@@ -72,6 +72,12 @@ var ai_slots: Array[Dictionary] = []
 # 0 = les deux, 1 = le meilleur, 2 = celui du joueur).
 var ghost_mode: int = 0
 
+# Épreuve carrière en cours (vide hors carrière).
+var career_id: String = ""
+var career_event_id: String = ""
+var career_group: String = ""
+var race_completed: bool = false
+
 # Joueurs humains ayant rejoint le lobby.
 var players: Array[Dictionary] = []
 
@@ -241,11 +247,17 @@ func is_valid() -> bool:
 	if track.is_empty():
 		return false
 
+	if not SaveManager.is_track_unlocked(int(track.get("id", -1)), career_id):
+		return false
+
 	if allows_ai() and championship_tracks.is_empty():
 		return false
 
 	for scheduled_track in championship_tracks:
 		if scheduled_track.is_empty():
+			return false
+
+		if not SaveManager.is_track_unlocked(int(scheduled_track.get("id", -1)), career_id):
 			return false
 
 		if is_classic() and int(scheduled_track.get("lap_count", 0)) <= 0:
@@ -303,6 +315,10 @@ func is_championship() -> bool:
 		and allows_ai()
 		and championship_tracks.size() > 1
 	)
+
+
+func is_career() -> bool:
+	return not career_id.is_empty() and not career_event_id.is_empty()
 
 
 ## Tours illimités : élimination (fin au score) et contre-la-montre
@@ -464,7 +480,7 @@ func _resolve_ai_liveries() -> void:
 	for color_data in ColorCatalog.get_colors():
 		color_ids.append(String(color_data["id"]))
 
-	var cars := CarCatalog.get_cars()
+	var cars: Array[CarDefinition] = SaveManager.get_unlocked_cars(career_id)
 	var slot_index := 0
 
 	for i in range(participants.size()):
@@ -478,12 +494,13 @@ func _resolve_ai_liveries() -> void:
 
 		if (
 			not CarCatalog.has_car(car_id)
+			or not SaveManager.is_car_unlocked(car_id, career_id)
 			or not color_ids.has(color_id)
 			or _livery_used_before(car_id, color_id, i)
 		):
 			var candidates: Array[String] = []
 
-			if CarCatalog.has_car(car_id):
+			if CarCatalog.has_car(car_id) and SaveManager.is_car_unlocked(car_id, career_id):
 				candidates.append(car_id)
 
 			for car in cars:
@@ -683,6 +700,9 @@ func is_car_selection_valid() -> bool:
 		if not CarCatalog.has_car(car_id):
 			return false
 
+		if not SaveManager.is_car_unlocked(car_id, career_id):
+			return false
+
 		if not ColorCatalog.has_color(color_id):
 			return false
 
@@ -713,6 +733,10 @@ func duplicate_config() -> RaceConfig:
 	copy.split_screen = split_screen
 	copy.tire_wear = tire_wear
 	copy.ghost_mode = ghost_mode
+	copy.career_id = career_id
+	copy.career_event_id = career_event_id
+	copy.career_group = career_group
+	copy.race_completed = race_completed
 	copy.ai_slots = ai_slots.duplicate(true)
 
 	copy.players = players.duplicate(true)

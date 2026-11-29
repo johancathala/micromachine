@@ -18,6 +18,9 @@ const FADE_IN_DURATION: float = 0.40
 const SCENES: Dictionary = {
 	"AISetup": "res://ui/scene/AISetup.tscn",
 	"Audio": "res://ui/scene/Audio.tscn",
+	"CareerHome": "res://ui/scene/career/CareerHome.tscn",
+	"CareerCreate": "res://ui/scene/career/CareerCreate.tscn",
+	"CareerEvents": "res://ui/scene/career/CareerEvents.tscn",
 	"CarSelection": "res://ui/scene/CarSelection.tscn",
 	"ControlBindingRow": "res://ui/scene/ControlBindingRow.tscn",
 	"Controls": "res://ui/scene/Controls.tscn",

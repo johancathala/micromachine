@@ -10,7 +10,6 @@ id = "bmw"
 display_name = "BMW"
 description = "Allez montez les neuveux !"
 group = "B"
-unlocked_by_default = true
 model_scene = ExtResource("1_21mt4")
 preview_texture = ExtResource("2_p3cq6")
 engine_force = 1721.0

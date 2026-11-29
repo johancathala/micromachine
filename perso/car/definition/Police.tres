@@ -10,7 +10,6 @@ id = "police"
 display_name = "Hendeck"
 description = "Fais gaffe à pas perdre un oeil..."
 group = "B"
-unlocked_by_default = true
 model_scene = ExtResource("1_37m5u")
 preview_texture = ExtResource("2_37m5u")
 engine_force = 2100.0

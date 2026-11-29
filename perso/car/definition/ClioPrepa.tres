@@ -10,7 +10,6 @@ id = "clio_prepa"
 display_name = "Clio 16S"
 description = "La compacte française increvable. Même base que la Dacia en attendant sa carrosserie."
 group = "C"
-unlocked_by_default = true
 model_scene = ExtResource("1_h78pb")
 preview_texture = ExtResource("2_yia44")
 brake_force = 859.0

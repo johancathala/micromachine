@@ -10,7 +10,6 @@ id = "maclaren"
 display_name = "MacLaren"
 description = "Une monoplace de route. Même base que la Formule 1 en attendant son propre châssis."
 group = "S"
-unlocked_by_default = true
 model_scene = ExtResource("1_lub8c")
 preview_texture = ExtResource("3_preview")
 engine_force = 3400.0

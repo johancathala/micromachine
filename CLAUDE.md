@@ -15,6 +15,7 @@ Skill de référence pour les patrons Godot : `.claude/skills/godot-gdscript-pat
 | `level/script/ai/` | IA : `AIDriver` (pilote, garde-fou anti-collision, erreurs selon le niveau), `AIDriverRoster` (24 pilotes nommés : 8 par niveau, un par style), `AIStyle` (styles de pilotage), `RacingLine` (trajectoire), `AIPitStrategy` (pneus), `AILearning` + `ai_learning.json` (virages appris ; `GENERATION` à incrémenter quand le comportement de l'IA change). |
 | `perso/car/` | Voiture (`Car.gd`) et définitions (`definition/*.tres`) : groupe de performance (D à S) et déblocage en carrière (`unlocked_by_default`, `SaveManager.unlock_car`). |
 | `ui/` | Menus. Parcours de course : Mode (`RaceModeSelect`) → Joueurs (`CarSelection`) → IA (`AISetup`, classique et élimination) → Circuit (`RaceSetup`) → Course. Le programme peut répéter un circuit; en classique, chaque épreuve conserve son propre nombre de tours. Un programme vide bloque le départ. Plusieurs épreuves forment un championnat avec classement cumulé. |
+| `ui/script/career/` | Carrière : `CareerCatalog` porte l'ordre et les paramètres des épreuves; `CareerHome`, `CareerCreate` et `CareerEvents` gèrent plusieurs carrières sauvegardées et leur carrousel. Les courses réutilisent `RaceConfig`, `CarSelection`, `RaceSetup` et les récapitulatifs existants. |
 | `tools/track/` | Générateurs lancés sans fenêtre (variantes de Brissac, élargissement des portes, séparation carte / circuit, aperçus). |
 
 ## Règles
@@ -38,6 +39,13 @@ Skill de référence pour les patrons Godot : `.claude/skills/godot-gdscript-pat
   fonction statique.
 - Réutiliser l'existant (`TrackProgress`, `RaceConfig`, `MenuFocusManager`,
   `NavigationManager`) plutôt que dupliquer.
+- La progression et les déblocages de chaque carrière sont séparés dans
+  `profile.cfg`; les récompenses gagnées sont aussi débloquées globalement
+  pour les autres modes, sans être partagées entre carrières. Au départ,
+  seule la Saxo Bic et Brissac Classique sont disponibles. Le championnat
+  élimination de carrière utilise le seuil de 20 points déjà proposé par
+  le jeu; modifier ses épreuves et l'ordre du championnat dans
+  `CareerCatalog.gd`.
 
 ## Lancer et tester
 
@@ -69,7 +77,7 @@ godot --headless --fixed-fps 60 --path . -s tools/ai/train_ai.gd -- \
 
 `user://` = `~/.local/share/godot/app_userdata/Micro Racer/` :
 `best_times.json` (chronos), `ghosts/` (fantômes), `profile.cfg`
-(profil, commandes, réglages, voitures débloquées), `ai_learning.json`
+(profil, commandes, réglages, déblocages globaux et carrières), `ai_learning.json`
 (virages appris en jeu).
 Ne jamais les supprimer ni les modifier sans demande explicite.
 

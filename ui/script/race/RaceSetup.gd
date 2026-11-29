@@ -124,14 +124,29 @@ func _setup_tracks() -> void:
 	track_selector.clear()
 
 	for track: Dictionary in track_catalog:
-		track_selector.add_item(track.name, track.id)
+		var unlocked: bool = SaveManager.is_track_unlocked(int(track.id), race_config.career_id)
+		track_selector.add_item(
+			String(track.name) if unlocked else "%s — à débloquer en carrière" % String(track.name),
+			track.id
+		)
+		track_selector.set_item_disabled(track_selector.item_count - 1, not unlocked)
 
 	if not LAP_COUNTS.has(race_config.lap_count):
 		race_config.lap_count = DEFAULT_LAP_COUNT
 
 	# Circuit en cours, sinon le premier.
-	if race_config.track.is_empty() or track_selector.get_item_index(int(race_config.track.get("id", -1))) < 0:
-		race_config.track = track_catalog.get(0)
+	if (
+		race_config.track.is_empty()
+		or track_selector.get_item_index(int(race_config.track.get("id", -1))) < 0
+		or (
+			not race_config.is_career()
+			and not SaveManager.is_track_unlocked(int(race_config.track.get("id", -1)), race_config.career_id)
+		)
+	):
+		for track in track_catalog:
+			if SaveManager.is_track_unlocked(int(track.get("id", -1)), race_config.career_id):
+				race_config.track = track
+				break
 
 	if race_config.allows_ai():
 		var valid_tracks: Array[Dictionary] = []
@@ -139,6 +154,12 @@ func _setup_tracks() -> void:
 		for scheduled_track in race_config.championship_tracks:
 			for catalog_track in track_catalog:
 				if int(catalog_track["id"]) == int(scheduled_track.get("id", -1)):
+					if not SaveManager.is_track_unlocked(
+						int(catalog_track["id"]),
+						race_config.career_id
+					):
+						break
+
 					var normalized_track: Dictionary = catalog_track.duplicate(true)
 					var scheduled_lap_count := int(
 						scheduled_track.get("lap_count", race_config.lap_count)
@@ -167,6 +188,7 @@ func _setup_tracks() -> void:
 
 	selected_track = race_config.track.duplicate(true)
 	track_selector.select(track_selector.get_item_index(int(selected_track.id)))
+	track_selector.disabled = race_config.is_career()
 
 
 func _setup_laps() -> void:
@@ -225,7 +247,7 @@ func _apply_game_type_ui() -> void:
 	var classic := race_config.is_classic()
 
 	target_score_row.visible = race_config.is_elimination()
-	championship_panel.visible = race_config.allows_ai()
+	championship_panel.visible = race_config.allows_ai() and not race_config.is_career()
 	lap_selector.get_parent().visible = not classic
 	# Écran splitté : course classique à plusieurs joueurs.
 	screen_mode_row.visible = classic and race_config.get_human_player_count() >= 2
@@ -233,6 +255,12 @@ func _apply_game_type_ui() -> void:
 	ghost_row.visible = race_config.is_time_trial()
 	# Tours illimités (∞, grisé) en élimination et en contre-la-montre.
 	_show_infinite_laps(not classic)
+
+	if race_config.is_career():
+		lap_selector.disabled = true
+		screen_mode_row.visible = false
+		tire_wear_row.visible = false
+		target_score_row.visible = false
 
 
 func _show_infinite_laps(infinite: bool) -> void:
@@ -403,6 +431,9 @@ func _sync_championship_mode() -> void:
 
 func _on_add_championship_track() -> void:
 	if not race_config.allows_ai():
+		return
+
+	if not SaveManager.is_track_unlocked(int(selected_track.get("id", -1)), race_config.career_id):
 		return
 
 	var scheduled_track := selected_track.duplicate(true)
