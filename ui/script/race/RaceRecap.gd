@@ -49,8 +49,24 @@ func _ready() -> void:
 
 	results = GameManager.get_last_race_results()
 	var race_config: RaceConfig = GameManager.get_active_race_config()
+	var career_summary := ""
+
 	if race_config != null:
 		track_name_label.text = "Circuit : " + race_config.track.name
+
+		if race_config.is_championship():
+			if not race_config.race_completed or not GameManager.record_championship_race_results():
+				track_selection_button.disabled = true
+
+			restart_button.hide()
+			track_selection_button.text = "CLASSEMENT DU CHAMPIONNAT ›"
+		elif race_config.is_career():
+			career_summary = (
+				_record_career_result(race_config)
+				if race_config.race_completed
+				else "Course interrompue — aucun résultat de carrière n'a été enregistré."
+			)
+			main_menu_button.text = "RETOUR À LA CARRIÈRE"
 
 		BestTimesManager.save_race_results(
 			results,
@@ -58,11 +74,68 @@ func _ready() -> void:
 		)
 
 	_build_results()
+	if not career_summary.is_empty():
+		_add_career_summary(career_summary)
 	AudioManager.bind_sound_btt()
 	set_focus()
 
 
+func _record_career_result(race_config: RaceConfig) -> String:
+	var player_result: Dictionary = {}
+
+	for result in results:
+		if not bool(result.get("is_ai", false)):
+			player_result = result
+			break
+
+	if player_result.is_empty():
+		push_error("RaceRecap : résultat du joueur carrière introuvable.")
+		return ""
+
+	var outcome: Dictionary = SaveManager.record_career_event_result(
+		race_config.career_id,
+		race_config.career_event_id,
+		int(player_result.get("position", 0)),
+		String(player_result.get("car_id", ""))
+	)
+
+	if outcome.is_empty():
+		return ""
+
+	var summary := (
+		"Épreuve remportée !" if bool(outcome.get("won", false))
+		else "Épreuve non remportée — vous pourrez la retenter."
+	)
+	var rewards: Array = outcome.get("rewards", [])
+
+	if not rewards.is_empty():
+		summary += "\n" + "\n".join(rewards)
+
+	return summary
+
+
+func _add_career_summary(summary: String) -> void:
+	var label := Label.new()
+	label.text = summary
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_color", Color("#ffe082"))
+	results_list.add_child(label)
+
+
 func set_focus() -> void:
+	var race_config: RaceConfig = GameManager.get_active_race_config()
+
+	if race_config != null and race_config.is_championship():
+		focus_manager.set_horizontal_navigation([
+			main_menu_button,
+			track_selection_button
+		], false)
+		focus_manager.set_neighbors(main_menu_button, null, null, null, track_selection_button)
+		focus_manager.set_neighbors(track_selection_button, null, null, main_menu_button)
+		return
+
 	focus_manager.set_vertical_navigation([
 		results_list,
 		main_menu_button
@@ -412,6 +485,11 @@ func _on_restart_pressed() -> void:
 
 
 func _on_track_selection_pressed() -> void:
+	var race_config: RaceConfig = GameManager.get_active_race_config()
+
+	if race_config != null and race_config.is_championship():
+		NavigationManager.go("ChampionshipStandings")
+		return
 
 	GameManager.prepare_race_setup()
 
@@ -419,10 +497,14 @@ func _on_track_selection_pressed() -> void:
 
 
 func _on_main_menu_pressed() -> void:
+	var race_config: RaceConfig = GameManager.get_active_race_config()
 
 	GameManager.clear_active_race()
 
-	NavigationManager.go("MainMenu")
+	if race_config != null and race_config.is_career():
+		NavigationManager.go("CareerEvents")
+	else:
+		NavigationManager.go("MainMenu")
 
 
 func _format_time(time_seconds: float) -> String:

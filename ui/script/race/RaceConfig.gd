@@ -20,6 +20,7 @@ enum RaceRules {
 
 const ELIMINATION_MIN_PLAYERS := 2
 const DEFAULT_TARGET_SCORE := 20
+const DEFAULT_LAP_COUNT := 3
 
 # Pilote d'une IA : un des trois niveaux, ou un fantôme (le meilleur
 # fantôme valide de sa voiture sur le circuit choisi ensuite).
@@ -42,7 +43,11 @@ var mode: GameManager.GameMode = GameManager.GameMode.SINGLE_RACE
 # Niveau proposé pour les IA ajoutées (écran des IA).
 var ai_difficulty: int = AIPilot.MEDIUM
 var track: Dictionary = {}
-var lap_count: int = 3
+var championship_tracks: Array[Dictionary] = []
+var championship_race_index: int = 0
+var championship_standings: Array[Dictionary] = []
+var championship_race_recorded: bool = false
+var lap_count: int = DEFAULT_LAP_COUNT
 
 var race_rules: RaceRules = RaceRules.CLASSIC
 
@@ -58,13 +63,20 @@ var split_screen: bool = false
 var tire_wear: bool = true
 
 # IA engagées (écran des IA), dans l'ordre. Chacune : {"pilot": AIPilot,
-# "style": identifiant AIStyle, "car_id": String, "color_id": String,
-# "name" (facultatif : nom saisi, prioritaire sur celui du style)}.
+# "driver": identifiant AIDriverRoster, "style": identifiant AIStyle,
+# "car_id": String, "color_id": String}. Un pilote fantôme garde en plus
+# "ghost" / "ghost_name" (fantôme rejoué).
 var ai_slots: Array[Dictionary] = []
 
 # Contre-la-montre : fantômes affichés (GhostManager.GhostMode :
 # 0 = les deux, 1 = le meilleur, 2 = celui du joueur).
 var ghost_mode: int = 0
+
+# Épreuve carrière en cours (vide hors carrière).
+var career_id: String = ""
+var career_event_id: String = ""
+var career_group: String = ""
+var race_completed: bool = false
 
 # Joueurs humains ayant rejoint le lobby.
 var players: Array[Dictionary] = []
@@ -114,6 +126,44 @@ static func get_ai_difficulty(pilot: int) -> int:
 		return AIPilot.EXPERT
 
 	return clampi(pilot, AIPilot.NOVICE, AIPilot.EXPERT)
+
+
+## Pilote du roster engagé dans un emplacement ; {} pour un fantôme ou
+## un emplacement invalide. Un ancien emplacement (sans « driver ») est
+## résolu par son niveau et son style : il n'existe qu'un pilote par
+## combinaison.
+static func get_slot_driver(slot: Dictionary) -> Dictionary:
+	var driver := AIDriverRoster.get_driver(String(slot.get("driver", "")))
+
+	if not driver.is_empty():
+		return driver
+
+	if int(slot.get("pilot", AIPilot.MEDIUM)) == AIPilot.GHOST:
+		return {}
+
+	return AIDriverRoster.find_by_level_style(
+		get_ai_difficulty(int(slot.get("pilot", AIPilot.MEDIUM))),
+		String(slot.get("style", AIStyle.DEFAULT_ID))
+	)
+
+
+## Complète les emplacements (composition reprise d'une version
+## précédente, ou modifiée hors écran) : le pilote du roster fixe le
+## niveau et le style, et son nom remplace un éventuel ancien nom saisi.
+func _normalize_ai_slots() -> void:
+	for slot in ai_slots:
+		if int(slot.get("pilot", AIPilot.MEDIUM)) == AIPilot.GHOST:
+			continue
+
+		var driver := get_slot_driver(slot)
+
+		if driver.is_empty():
+			continue
+
+		slot["driver"] = String(driver["id"])
+		slot["pilot"] = int(driver["level"])
+		slot["style"] = String(driver["style"])
+		slot.erase("name")
 
 
 func is_full() -> bool:
@@ -197,6 +247,29 @@ func is_valid() -> bool:
 	if track.is_empty():
 		return false
 
+	if not SaveManager.is_track_unlocked(int(track.get("id", -1)), career_id):
+		return false
+
+	if allows_ai() and championship_tracks.is_empty():
+		return false
+
+	for scheduled_track in championship_tracks:
+		if scheduled_track.is_empty():
+			return false
+
+		if not SaveManager.is_track_unlocked(int(scheduled_track.get("id", -1)), career_id):
+			return false
+
+		if is_classic() and int(scheduled_track.get("lap_count", 0)) <= 0:
+			return false
+
+	if is_championship():
+		if championship_race_index < 0 or championship_race_index >= championship_tracks.size():
+			return false
+
+		if championship_tracks[championship_race_index].is_empty():
+			return false
+
 	if lap_count <= 0:
 		return false
 
@@ -234,6 +307,18 @@ func is_time_trial() -> bool:
 
 func is_classic() -> bool:
 	return race_rules == RaceRules.CLASSIC
+
+
+func is_championship() -> bool:
+	return (
+		mode == GameManager.GameMode.CHAMPIONSHIP
+		and allows_ai()
+		and championship_tracks.size() > 1
+	)
+
+
+func is_career() -> bool:
+	return not career_id.is_empty() and not career_event_id.is_empty()
 
 
 ## Tours illimités : élimination (fin au score) et contre-la-montre
@@ -293,42 +378,41 @@ func build_participants() -> void:
 
 		participants.append(participant)
 
+	# Emplacements complétés par leur pilote (nom, niveau et style).
+	_normalize_ai_slots()
+
 	# IA de l'écran des IA (pas en contre-la-montre : seul contre son
 	# fantôme).
 	var ai_count := mini(ai_slots.size(), get_max_ai_count())
 
-	# Les IA portent le nom de leur style, numéroté s'il y a des doublons.
+	# Les noms restent uniques (un pilote par course) ; la numérotation
+	# ne sert qu'aux anciennes compositions en double.
 	var style_totals: Dictionary = {}
 	var style_seen: Dictionary = {}
 
 	for i in range(ai_count):
-		# Un nom saisi ne compte pas dans la numérotation des styles.
-		if not String(ai_slots[i].get("name", "")).is_empty():
-			continue
-
 		var id := _name_key(ai_slots[i])
 		style_totals[id] = int(style_totals.get(id, 0)) + 1
 
 	for i in range(ai_count):
 		var slot := ai_slots[i]
 		var pilot := int(slot.get("pilot", ai_difficulty))
+		var driver := get_slot_driver(slot)
 
 		participants.append({
 			"participant_id": players.size() + i,
 			"player_id": -1,
 			"device_type": "ai",
 			"device_id": -1,
-			"nickname": (
-				String(slot["name"]) if not String(slot.get("name", "")).is_empty()
-				else _ai_name(slot, style_totals, style_seen)
-			),
+			"nickname": _ai_name(slot, style_totals, style_seen),
 			# Pilote fantôme : joueur dont le fantôme est rejoué (vide :
-			# le meilleur) ; nom donné d'après lui s'il n'a pas été saisi.
+			# le meilleur) ; nom donné d'après lui.
 			"ai_ghost": String(slot.get("ghost", "")),
-			"ghost_auto_name": String(slot.get("name", "")).is_empty(),
+			"ghost_auto_name": true,
 			"is_ai": true,
 			"enabled": true,
 			"ai_pilot": pilot,
+			"ai_driver": String(driver.get("id", "")),
 			"ai_difficulty": get_ai_difficulty(pilot),
 			"ai_style": String(slot.get("style", AIStyle.DEFAULT_ID)),
 			"car_id": String(slot.get("car_id", "")),
@@ -338,12 +422,12 @@ func build_participants() -> void:
 	_resolve_ai_liveries()
 
 
-## Nom d'une IA : le pilote de son style (« Régis »), ou pour un
-## fantôme le joueur et la médaille (« Flavien Or »), numéroté
-## si plusieurs IA ont le même (« Régis 1 », « Régis 2 »).
+## Nom d'une IA : celui de son pilote du roster (« Niki Laurage »),
+## ou pour un fantôme le joueur et la médaille (« Flavien Or »),
+## numéroté si une ancienne composition a deux fois le même.
 func _ai_name(slot: Dictionary, totals: Dictionary, seen: Dictionary) -> String:
 	var key := _name_key(slot)
-	var name := ghost_name(slot) if key.begins_with("ghost:") else String(AIStyle.get_style(key)["driver"])
+	var name := ghost_name(slot) if key.begins_with("ghost:") else _driver_name(slot)
 
 	if int(totals.get(key, 0)) <= 1:
 		return name
@@ -352,11 +436,27 @@ func _ai_name(slot: Dictionary, totals: Dictionary, seen: Dictionary) -> String:
 	return "%s %d" % [name, seen[key]]
 
 
+## Nom du pilote, ou à défaut celui de son style (ancienne
+## composition sans pilote).
+static func _driver_name(slot: Dictionary) -> String:
+	var driver := get_slot_driver(slot)
+
+	if not driver.is_empty():
+		return String(driver["name"])
+
+	return String(AIStyle.get_style(String(slot.get("style", AIStyle.DEFAULT_ID)))["driver"])
+
+
 static func _name_key(slot: Dictionary) -> String:
 	if int(slot.get("pilot", AIPilot.MEDIUM)) == AIPilot.GHOST:
 		return "ghost:%s:%s" % [String(slot.get("car_id", "")), String(slot.get("ghost", ""))]
 
-	return String(slot.get("style", AIStyle.DEFAULT_ID))
+	var driver := get_slot_driver(slot)
+
+	if driver.is_empty():
+		return String(slot.get("style", AIStyle.DEFAULT_ID))
+
+	return "driver:%s" % String(driver["id"])
 
 
 ## Nom d'un pilote fantôme : joueur et médaille (« Flavien Or ») ; le
@@ -380,7 +480,7 @@ func _resolve_ai_liveries() -> void:
 	for color_data in ColorCatalog.get_colors():
 		color_ids.append(String(color_data["id"]))
 
-	var cars := CarCatalog.get_cars()
+	var cars: Array[CarDefinition] = SaveManager.get_unlocked_cars(career_id)
 	var slot_index := 0
 
 	for i in range(participants.size()):
@@ -394,12 +494,13 @@ func _resolve_ai_liveries() -> void:
 
 		if (
 			not CarCatalog.has_car(car_id)
+			or not SaveManager.is_car_unlocked(car_id, career_id)
 			or not color_ids.has(color_id)
 			or _livery_used_before(car_id, color_id, i)
 		):
 			var candidates: Array[String] = []
 
-			if CarCatalog.has_car(car_id):
+			if CarCatalog.has_car(car_id) and SaveManager.is_car_unlocked(car_id, career_id):
 				candidates.append(car_id)
 
 			for car in cars:
@@ -599,6 +700,9 @@ func is_car_selection_valid() -> bool:
 		if not CarCatalog.has_car(car_id):
 			return false
 
+		if not SaveManager.is_car_unlocked(car_id, career_id):
+			return false
+
 		if not ColorCatalog.has_color(color_id):
 			return false
 
@@ -619,12 +723,20 @@ func duplicate_config() -> RaceConfig:
 	copy.mode = mode
 	copy.ai_difficulty = ai_difficulty
 	copy.track = track
+	copy.championship_tracks = championship_tracks.duplicate(true)
+	copy.championship_race_index = championship_race_index
+	copy.championship_standings = championship_standings.duplicate(true)
+	copy.championship_race_recorded = championship_race_recorded
 	copy.lap_count = lap_count
 	copy.race_rules = race_rules
 	copy.target_score = target_score
 	copy.split_screen = split_screen
 	copy.tire_wear = tire_wear
 	copy.ghost_mode = ghost_mode
+	copy.career_id = career_id
+	copy.career_event_id = career_event_id
+	copy.career_group = career_group
+	copy.race_completed = race_completed
 	copy.ai_slots = ai_slots.duplicate(true)
 
 	copy.players = players.duplicate(true)

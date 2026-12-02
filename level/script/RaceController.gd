@@ -1908,6 +1908,7 @@ func _finish_race() -> void:
 		return
 
 	race_state = RaceState.FINISHED
+	race_config.race_completed = true
 
 	timer_race_end.stop()
 	
@@ -1953,6 +1954,7 @@ func build_race_results() -> Array[Dictionary]:
 			"participant_id": state.participant_id,
 			"nickname": state.nickname,
 			"car_name": state.car.car_name,
+			"car_id": state.car.definition.id if state.car.definition != null else "",
 			"is_ai": state.is_ai,
 			"car_color": RaceParticipantHUD.car_display_color(state.car),
 

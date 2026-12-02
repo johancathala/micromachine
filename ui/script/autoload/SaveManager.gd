@@ -1,5 +1,7 @@
 extends Node
 
+const CAREER_CATALOG = preload("res://ui/script/career/CareerCatalog.gd")
+
 # ============================================================
 # PROFIL
 # ============================================================
@@ -51,6 +53,18 @@ var display_settings: Dictionary = {
 }
 
 # ============================================================
+# CARRIÈRE
+# ============================================================
+
+# Voitures débloquées en carrière. Une voiture marquée
+# « unlocked_by_default » dans sa définition est toujours disponible.
+var career: Dictionary = {
+	"unlocked_cars": [],
+	"unlocked_tracks": [0],
+	"saves": []
+}
+
+# ============================================================
 # CONSTANTES
 # ============================================================
 
@@ -74,6 +88,7 @@ func initialize() -> void:
 	_ensure_audio_structure()
 	_ensure_control_structure()
 	_ensure_display_structure()
+	_ensure_career_structure()
 
 func is_first_launch() -> bool:
 	if profile.get("nickname", "") == "":
@@ -148,6 +163,13 @@ func load_profile() -> void:
 		display_settings = data["display"].duplicate(true)
 
 	# --------------------------------------------------------
+	# Carrière
+	# --------------------------------------------------------
+
+	if data.has("career") and data["career"] is Dictionary:
+		career = data["career"].duplicate(true)
+
+	# --------------------------------------------------------
 	# Complète les éventuelles données manquantes
 	# --------------------------------------------------------
 
@@ -160,13 +182,15 @@ func save_profile() -> void:
 	_ensure_audio_structure()
 	_ensure_control_structure()
 	_ensure_display_structure()
+	_ensure_career_structure()
 
 	var data := {
 		"profile": profile,
 		"player_nicknames": player_nicknames,
 		"audio": audio_settings,
 		"controls": control_settings,
-		"display": display_settings
+		"display": display_settings,
+		"career": career
 	}
 
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -250,6 +274,267 @@ func set_profile_initialized(value: bool) -> void:
 	profile["initialized"] = value
 
 	save_profile()
+
+
+# ============================================================
+# CARRIÈRE : VOITURES DÉBLOQUÉES
+# ============================================================
+
+## Une voiture est disponible si elle l'est d'office ou si le joueur
+## l'a débloquée en carrière.
+func is_car_unlocked(car_id: String, career_id: String = "") -> bool:
+	_ensure_career_structure()
+
+	if not CarCatalog.has_car(car_id):
+		return false
+
+	var car := CarCatalog.get_car(car_id)
+
+	if car.unlocked_by_default:
+		return true
+
+	if not career_id.is_empty():
+		var career_save := get_career(career_id)
+
+		if career_save.is_empty():
+			return false
+
+		return career_save["unlocked_cars"].has(car_id)
+
+	return career["unlocked_cars"].has(car_id)
+
+
+## Débloque une voiture (appelé par le mode carrière).
+func unlock_car(car_id: String, career_id: String = "") -> void:
+	_ensure_career_structure()
+
+	if not CarCatalog.has_car(car_id):
+		push_warning("SaveManager : voiture inconnue " + car_id)
+		return
+
+	var career_index := -1
+
+	if not career_id.is_empty():
+		career_index = _career_index(career_id)
+
+		if career_index < 0:
+			push_error("SaveManager : carrière introuvable " + career_id)
+			return
+
+	var changed := false
+
+	if not career["unlocked_cars"].has(car_id):
+		career["unlocked_cars"].append(car_id)
+		changed = true
+
+	if career_index >= 0:
+		var career_save: Dictionary = career["saves"][career_index]
+
+		if not career_save["unlocked_cars"].has(car_id):
+			career_save["unlocked_cars"].append(car_id)
+			career["saves"][career_index] = career_save
+			changed = true
+
+	if changed:
+		save_profile()
+
+
+func is_track_unlocked(track_id: int, career_id: String = "") -> bool:
+	_ensure_career_structure()
+
+	for track in TrackCatalog.get_tracks():
+		if int(track.get("id", -1)) == track_id:
+			if not career_id.is_empty():
+				var career_save := get_career(career_id)
+
+				if career_save.is_empty():
+					return false
+
+				return career_save["unlocked_tracks"].has(track_id)
+
+			return career["unlocked_tracks"].has(track_id)
+
+	return false
+
+
+func unlock_track(track_id: int, career_id: String = "") -> bool:
+	_ensure_career_structure()
+
+	if TrackCatalog.get_track(track_id).is_empty():
+		push_warning("SaveManager : circuit inconnu %d" % track_id)
+		return false
+
+	var career_index := -1
+
+	if not career_id.is_empty():
+		career_index = _career_index(career_id)
+
+		if career_index < 0:
+			push_error("SaveManager : carrière introuvable " + career_id)
+			return false
+
+	var changed := false
+
+	if not career["unlocked_tracks"].has(track_id):
+		career["unlocked_tracks"].append(track_id)
+		changed = true
+
+	if career_index >= 0:
+		var career_save: Dictionary = career["saves"][career_index]
+
+		if not career_save["unlocked_tracks"].has(track_id):
+			career_save["unlocked_tracks"].append(track_id)
+			career["saves"][career_index] = career_save
+			changed = true
+
+	if changed:
+		save_profile()
+
+	return changed
+
+
+func get_careers() -> Array[Dictionary]:
+	_ensure_career_structure()
+	var result: Array[Dictionary] = []
+
+	for career_save in career["saves"]:
+		result.append(career_save.duplicate(true))
+
+	return result
+
+
+func get_career(career_id: String) -> Dictionary:
+	_ensure_career_structure()
+
+	for career_save in career["saves"]:
+		if String(career_save.get("id", "")) == career_id:
+			return career_save.duplicate(true)
+
+	return {}
+
+
+func create_career(career_name: String) -> String:
+	var clean_name := career_name.strip_edges()
+
+	if clean_name.is_empty():
+		push_warning("SaveManager : le nom de carrière ne peut pas être vide.")
+		return ""
+
+	_ensure_career_structure()
+	var career_id := "%d_%d" % [int(Time.get_unix_time_from_system()), randi()]
+
+	while not get_career(career_id).is_empty():
+		career_id = "%d_%d" % [int(Time.get_unix_time_from_system()), randi()]
+
+	career["saves"].append({
+		"id": career_id,
+		"name": clean_name,
+		"created_at": int(Time.get_unix_time_from_system()),
+		"event_results": {},
+		"unlocked_cars": [],
+		"unlocked_tracks": [0]
+	})
+	save_profile()
+	return career_id
+
+
+func record_career_event_result(
+	career_id: String,
+	event_id: String,
+	position: int,
+	car_id: String
+) -> Dictionary:
+	if position < 1:
+		push_error("SaveManager : position de course carrière invalide.")
+		return {}
+
+	var event: Dictionary = CAREER_CATALOG.get_event(event_id)
+
+	if event.is_empty():
+		push_error("SaveManager : épreuve carrière inconnue " + event_id)
+		return {}
+
+	_ensure_career_structure()
+	var career_index := -1
+
+	for i in range(career["saves"].size()):
+		if String(career["saves"][i].get("id", "")) == career_id:
+			career_index = i
+			break
+
+	if career_index < 0:
+		push_error("SaveManager : carrière introuvable " + career_id)
+		return {}
+
+	var career_save: Dictionary = career["saves"][career_index]
+	var event_results: Dictionary = career_save.get("event_results", {})
+	var previous: Dictionary = event_results.get(event_id, {})
+	var previous_position := int(previous.get("position", 0))
+	var best_position := mini(previous_position, position) if previous_position > 0 else position
+	var result := {
+		"position": best_position,
+		"car_id": String(previous.get("car_id", car_id)) if previous_position <= position else car_id,
+		"won": best_position == 1
+	}
+	event_results[event_id] = result
+	career_save["event_results"] = event_results
+	career["saves"][career_index] = career_save
+
+	var rewards: Array[String] = []
+
+	if bool(result["won"]):
+		var reward_track := int(event.get("reward_track", -1))
+
+		if reward_track >= 0:
+			unlock_track(reward_track, career_id)
+			var track := TrackCatalog.get_track(reward_track)
+			rewards.append("Circuit débloqué : %s" % String(track.get("name", "?")))
+
+		var reward_car := String(event.get("reward_car", ""))
+
+		if not reward_car.is_empty():
+			unlock_car(reward_car, career_id)
+			var car := CarCatalog.get_car(reward_car)
+
+			if car != null:
+				rewards.append("Voiture débloquée : %s" % car.display_name)
+
+	save_profile()
+	return {
+		"won": bool(result["won"]),
+		"position": best_position,
+		"rewards": rewards
+	}
+
+
+## Voitures disponibles, dans l'ordre du catalogue.
+func get_unlocked_cars(career_id: String = "") -> Array[CarDefinition]:
+	var result: Array[CarDefinition] = []
+
+	for car in CarCatalog.get_cars():
+		if is_car_unlocked(car.id, career_id):
+			result.append(car)
+
+	return result
+
+
+## Voitures disponibles d'un groupe (D, C, B, A, S).
+func get_unlocked_cars_in_group(group: String, career_id: String = "") -> Array[CarDefinition]:
+	var result: Array[CarDefinition] = []
+
+	for car in CarCatalog.get_cars_in_group(group):
+		if is_car_unlocked(car.id, career_id):
+			result.append(car)
+
+	return result
+
+
+func _career_index(career_id: String) -> int:
+	for i in range(career["saves"].size()):
+		if String(career["saves"][i].get("id", "")) == career_id:
+			return i
+
+	return -1
 
 
 func _ensure_profile_structure() -> void:
@@ -549,6 +834,82 @@ func _ensure_display_structure() -> void:
 
 	if not display_settings.has("ui_scale"):
 		display_settings["ui_scale"] = DEFAULT_UI_SCALE
+
+
+func _ensure_career_structure() -> void:
+	if not career is Dictionary:
+		career = {}
+
+	if not career.has("unlocked_cars") or not career["unlocked_cars"] is Array:
+		career["unlocked_cars"] = []
+
+	# Nettoie les vieilles sauvegardes : voitures connues, sans doublon.
+	var cleaned: Array = []
+
+	for car_id in career["unlocked_cars"]:
+		var id := String(car_id)
+
+		if CarCatalog.has_car(id) and not cleaned.has(id):
+			cleaned.append(id)
+
+	career["unlocked_cars"] = cleaned
+
+	if not career.has("unlocked_tracks") or not career["unlocked_tracks"] is Array:
+		career["unlocked_tracks"] = [0]
+
+	var cleaned_tracks: Array[int] = [0]
+
+	for track_id in career["unlocked_tracks"]:
+		var id := int(track_id)
+
+		for track in TrackCatalog.get_tracks():
+			if int(track.get("id", -1)) == id and not cleaned_tracks.has(id):
+				cleaned_tracks.append(id)
+
+	career["unlocked_tracks"] = cleaned_tracks
+
+	if not career.has("saves") or not career["saves"] is Array:
+		career["saves"] = []
+
+	var cleaned_saves: Array[Dictionary] = []
+
+	for career_save in career["saves"]:
+		if not career_save is Dictionary:
+			continue
+
+		var career_id_value := String(career_save.get("id", ""))
+		var career_name_value := String(career_save.get("name", "")).strip_edges()
+
+		if career_id_value.is_empty() or career_name_value.is_empty():
+			continue
+
+		if not career_save.get("event_results", {}) is Dictionary:
+			career_save["event_results"] = {}
+
+		if not career_save.get("unlocked_cars", []) is Array:
+			career_save["unlocked_cars"] = []
+
+		var saved_cars: Array[String] = []
+		for car_id in career_save["unlocked_cars"]:
+			var car_id_value := String(car_id)
+			if CarCatalog.has_car(car_id_value) and not saved_cars.has(car_id_value):
+				saved_cars.append(car_id_value)
+		career_save["unlocked_cars"] = saved_cars
+
+		if not career_save.get("unlocked_tracks", []) is Array:
+			career_save["unlocked_tracks"] = [0]
+
+		var saved_tracks: Array[int] = [0]
+		for track_id in career_save["unlocked_tracks"]:
+			var track_id_value := int(track_id)
+			for track in TrackCatalog.get_tracks():
+				if int(track.get("id", -1)) == track_id_value and not saved_tracks.has(track_id_value):
+					saved_tracks.append(track_id_value)
+		career_save["unlocked_tracks"] = saved_tracks
+
+		cleaned_saves.append(career_save)
+
+	career["saves"] = cleaned_saves
 
 
 # ============================================================

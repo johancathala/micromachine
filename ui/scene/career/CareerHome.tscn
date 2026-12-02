@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bopuq3mufqg4k"]
+
+[ext_resource type="Script" uid="uid://dvw4nfawo84bc" path="res://ui/script/career/CareerHome.gd" id="1"]
+[ext_resource type="Script" uid="uid://cevjm5wtehw21" path="res://ui/script/MenuFocusManager.gd" id="2"]
+
+[sub_resource type="SystemFont" id="SystemFont"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="Theme" id="Theme"]
+default_font = SubResource("SystemFont")
+default_font_size = 30
+
+[node name="CareerHome" type="Control" unique_id=1450331332]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1091112871]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.36862746, 0.5058824, 1, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1020241158]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = 60.0
+offset_right = -180.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=809583629]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=1959366532]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "CARRIÈRE"
+horizontal_alignment = 1
+
+[node name="CareersScroll" type="ScrollContainer" parent="Margin/VBox" unique_id=1234600305]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Careers" type="VBoxContainer" parent="Margin/VBox/CareersScroll" unique_id=1431736562]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="HBox" type="HBoxContainer" parent="Margin/VBox" unique_id=869017106]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Margin/VBox/HBox" unique_id=367457880 groups=["audio_back"]]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "MENU PRINCIPAL"
+
+[node name="Control" type="Control" parent="Margin/VBox/HBox" unique_id=1281968696]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NewCareerButton" type="Button" parent="Margin/VBox/HBox" unique_id=1368919900]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 36
+text = "DÉBUTER UNE NOUVELLE CARRIÈRE"
+
+[node name="Control2" type="Control" parent="Margin/VBox/HBox" unique_id=346693949]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control3" type="Control" parent="Margin/VBox/HBox" unique_id=787028905]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MenuFocusManager" type="Node" parent="." unique_id=1117572172]
+script = ExtResource("2")
+initial_focus_path = NodePath("../Margin/VBox/HBox/NewCareerButton")
