@@ -89,43 +89,43 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ChampionshipPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox"]
+[node name="ChampionshipPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox" unique_id=403599032]
 layout_mode = 2
 
-[node name="ChampionshipMargin" type="MarginContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel"]
+[node name="ChampionshipMargin" type="MarginContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel" unique_id=1464721046]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 8
 
-[node name="ChampionshipVBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin"]
+[node name="ChampionshipVBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin" unique_id=2084276084]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="ChampionshipTitle" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox"]
+[node name="ChampionshipTitle" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox" unique_id=937091769]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "PROGRAMME DU CHAMPIONNAT"
 horizontal_alignment = 1
 
-[node name="ScoringLabel" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox"]
+[node name="ScoringLabel" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox" unique_id=827529642]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Barème : 10 / 8 / 6 / 5 / 4 / 3 / 2 / 1 points, puis 0."
 horizontal_alignment = 1
 
-[node name="AddTrackButton" type="Button" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox" groups=["audio_confirm"]]
+[node name="AddTrackButton" type="Button" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox" unique_id=74635099 groups=["audio_confirm"]]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "AJOUTER LE CIRCUIT SÉLECTIONNÉ"
 
-[node name="TrackListScroll" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox"]
+[node name="TrackListScroll" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox" unique_id=1837244980]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="TrackList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox/TrackListScroll"]
+[node name="TrackList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox/TrackListScroll" unique_id=2025412109]
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -142,55 +142,55 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ScreenModeRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox"]
+[node name="ScreenModeRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox" unique_id=163900033]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ScreenModeRow"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ScreenModeRow" unique_id=1450428625]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Affichage"
 horizontal_alignment = 1
 
-[node name="ScreenMode" type="OptionButton" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ScreenModeRow"]
+[node name="ScreenMode" type="OptionButton" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ScreenModeRow" unique_id=1812169748]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TireWearRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox"]
+[node name="TireWearRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox" unique_id=1325932030]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/TireWearRow"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/TireWearRow" unique_id=590277188]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Usure des pneus"
 horizontal_alignment = 1
 
-[node name="TireWear" type="OptionButton" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/TireWearRow"]
+[node name="TireWear" type="OptionButton" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/TireWearRow" unique_id=1758530870]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="GhostRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox"]
+[node name="GhostRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox" unique_id=2007232496]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/GhostRow"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/GhostRow" unique_id=1271025259]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Fantôme"
 horizontal_alignment = 1
 
-[node name="GhostMode" type="OptionButton" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/GhostRow"]
+[node name="GhostMode" type="OptionButton" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/GhostRow" unique_id=1902372099]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TargetScoreRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox"]
+[node name="TargetScoreRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox" unique_id=51364830]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/TargetScoreRow"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/TargetScoreRow" unique_id=576188942]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Score à atteindre"
 horizontal_alignment = 1
 
-[node name="TargetScore" type="OptionButton" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/TargetScoreRow"]
+[node name="TargetScore" type="OptionButton" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/TargetScoreRow" unique_id=668937065]
 layout_mode = 2
 size_flags_horizontal = 3
 

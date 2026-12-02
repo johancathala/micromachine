@@ -40,6 +40,8 @@ func _ready() -> void:
 		if CAREER_CATALOG.is_event_available(event, career_data):
 			available_events.append(event)
 
+	selected_index = _first_unwon_available_event_index()
+
 	if available_events.is_empty():
 		event_title_label.text = "CARRIÈRE TERMINÉE !"
 		details_label.text = "Toutes les épreuves ont été gagnées."
@@ -48,15 +50,35 @@ func _ready() -> void:
 		start_button.disabled = true
 
 	back_button.pressed.connect(func(): NavigationManager.go("MainMenu"))
+	previous_button.pressed.connect(_move_selection.bind(-1))
 	next_button.pressed.connect(_move_selection.bind(1))
 	start_button.pressed.connect(_start_event)
 	_refresh_event()
-	focus_manager.set_horizontal_navigation([
-		back_button,
-		previous_button,
+	focus_manager.set_vertical_navigation([
 		next_button,
 		start_button
 	])
+	focus_manager.set_horizontal_navigation([
+		back_button,
+		start_button
+	])
+	focus_manager.set_horizontal_navigation([
+		previous_button,
+		next_button,
+	])
+
+
+func _first_unwon_available_event_index() -> int:
+	var event_results: Dictionary = career_data.get("event_results", {})
+
+	for i in range(available_events.size()):
+		var event_id := String(available_events[i]["id"])
+		var result: Dictionary = event_results.get(event_id, {})
+
+		if not bool(result.get("won", false)):
+			return i
+
+	return 0
 
 
 func _move_selection(direction: int) -> void:
@@ -169,29 +191,12 @@ func _start_event() -> void:
 	config.career_event_id = String(event["id"])
 	config.career_group = String(event["group"])
 
-	var unlocked_group_cars: Array[CarDefinition] = SaveManager.get_unlocked_cars_in_group(
-		config.career_group,
-		config.career_id
-	)
-
-	if unlocked_group_cars.is_empty():
-		push_error("CareerEvents : aucune voiture débloquée dans le groupe requis.")
-		return
-	var starting_car: CarDefinition = unlocked_group_cars[0]
 	var colors := ColorCatalog.get_colors()
 
 	if colors.is_empty():
 		push_error("CareerEvents : aucune couleur de voiture n'est disponible.")
 		return
 
-	config.players = [{
-		"player_id": 0,
-		"device_type": "keyboard",
-		"device_id": 0,
-		"nickname": String(career_data["name"]),
-		"car_id": starting_car.id,
-		"color_id": String(colors[0]["id"])
-	}]
 	config.ai_slots.clear()
 
 	var drivers: Array[Dictionary] = []

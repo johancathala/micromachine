@@ -628,7 +628,10 @@ func _set_focus_navigation() -> void:
 
 func _on_back_pressed() -> void:
 	GameManager.set_pending_race_config(race_config.duplicate_config())
-	NavigationManager.go("AISetup" if race_config.allows_ai() else "CarSelection")
+	var destination := "CarSelection" if race_config.is_career() else (
+		"AISetup" if race_config.allows_ai() else "CarSelection"
+	)
+	NavigationManager.go(destination)
 
 
 func _on_start_pressed() -> void:
