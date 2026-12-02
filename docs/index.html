@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d12">
   <title>Micro Racer — Téléchargement</title>
-  <meta name="description" content="Téléchargez Micro Racer, un jeu de course créé avec Godot.">
+  <meta name="description" content="Découvrez Micro Racer en images et téléchargez ce jeu de course arcade créé avec Godot.">
   <link rel="preconnect" href="https://raw.githubusercontent.com">
   <style>
     :root {
@@ -82,11 +82,13 @@
     .feature h3 { margin: 56px 0 8px; font-size: 1.25rem; }
     .feature p { margin: 0; color: var(--muted); line-height: 1.6; }
 
-    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .shot { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-    .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
+    .shot a { display: block; overflow: hidden; background: #07090d; }
+    .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; transition: transform .35s ease; }
     .shot:hover img { transform: scale(1.025); }
     .shot-caption { padding: 16px 18px; color: var(--muted); font-size: .9rem; }
+    .gallery-note { margin: 20px 0 0; color: var(--muted); font-size: .9rem; }
 
     .download { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #0d1016; }
     .download-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 52px; align-items: start; }
@@ -111,6 +113,7 @@
       .features { grid-template-columns: 1fr; }
       .feature { min-height: 170px; }
       .feature h3 { margin-top: 32px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 620px) {
       .nav-inner, .container { width: min(100% - 28px, 1120px); }
@@ -133,7 +136,7 @@
       </a>
       <div class="nav-links">
         <a href="#presentation">Présentation</a>
-        <a href="#captures">Circuits</a>
+        <a href="#captures">Captures d’écran</a>
         <a href="#telechargement">Télécharger</a>
       </div>
     </div>
@@ -145,12 +148,12 @@
         <div>
           <div class="eyebrow">Course arcade • Version 0.2</div>
           <h1>Micro <span>Racer</span></h1>
-          <p class="lead">Prenez le départ, maîtrisez les surfaces et poussez votre véhicule jusqu’à la ligne d’arrivée dans une expérience de course miniature et dynamique.</p>
+          <p class="lead">Prenez le volant, choisissez votre voiture et foncez sur des circuits miniatures. Maîtrisez votre trajectoire, négociez les virages et donnez tout pour franchir la ligne d’arrivée&nbsp;!</p>
           <div class="actions">
             <a class="button primary" href="https://github.com/johancathala/micromachine/releases/download/v0.2.0/MicroRacerSetup-Windows.exe">
               Télécharger pour Windows
             </a>
-            <a class="button" href="#telechargement">Voir toutes les versions</a>
+            <a class="button" href="#captures">Voir les captures</a>
           </div>
           <div class="meta">
             <span>Windows • macOS • Linux</span>
@@ -158,7 +161,7 @@
           </div>
         </div>
         <div class="hero-art" aria-label="Aperçu de Micro Racer">
-          <img src="https://raw.githubusercontent.com/johancathala/micromachine/main/level/sprite/minia/classique.png" alt="Circuit de Micro Racer">
+          <img src="https://raw.githubusercontent.com/johancathala/micromachine/main/level/sprite/minia/classique.png" alt="Circuit miniature de Micro Racer">
         </div>
       </div>
     </header>
@@ -174,18 +177,18 @@
         <div class="features">
           <article class="feature">
             <div class="feature-number">01</div>
-            <h3>Plusieurs véhicules</h3>
-            <p>Choisissez parmi une sélection de voitures aux comportements propres sur les circuits.</p>
+            <h3>Choisissez votre voiture</h3>
+            <p>Parcourez la sélection de véhicules et trouvez celui qui vous accompagnera jusqu’à la victoire.</p>
           </article>
           <article class="feature">
             <div class="feature-number">02</div>
-            <h3>Circuits variés</h3>
-            <p>Affrontez les virages et les différentes configurations de chaque tracé.</p>
+            <h3>Maîtrisez les circuits</h3>
+            <p>Enchaînez les virages, gardez le contrôle et adaptez votre conduite à chaque tracé.</p>
           </article>
           <article class="feature">
             <div class="feature-number">03</div>
-            <h3>Modes de course</h3>
-            <p>Passez à l’action avec plusieurs modes et affichez vos meilleurs temps.</p>
+            <h3>À vous de jouer</h3>
+            <p>Découvrez le jeu en images, puis téléchargez Micro Racer sur votre plateforme.</p>
           </article>
         </div>
       </div>
@@ -195,28 +198,79 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">En piste</div>
-            <h2>Quelques circuits</h2>
+            <div class="eyebrow">Un aperçu du jeu</div>
+            <h2>Micro Racer en images</h2>
           </div>
         </div>
         <div class="gallery">
           <article class="shot">
-            <img src="https://raw.githubusercontent.com/johancathala/micromachine/main/level/sprite/minia/track_0.png" alt="Aperçu du circuit 1">
-            <div class="shot-caption">Circuit 01 — tracé technique</div>
+            <a href="screen/menu.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture du menu principal en taille réelle">
+              <img src="screen/menu.png" alt="Menu principal de Micro Racer" loading="lazy">
+            </a>
+            <div class="shot-caption">Le menu principal</div>
           </article>
           <article class="shot">
-            <img src="https://raw.githubusercontent.com/johancathala/micromachine/main/level/sprite/minia/track_1.png" alt="Aperçu du circuit 2">
-            <div class="shot-caption">Circuit 02 — parcours rapide</div>
+            <a href="screen/selectVoiture.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture du choix de voiture en taille réelle">
+              <img src="screen/selectVoiture.png" alt="Écran de sélection des voitures" loading="lazy">
+            </a>
+            <div class="shot-caption">Choisissez votre voiture</div>
           </article>
           <article class="shot">
-            <img src="https://raw.githubusercontent.com/johancathala/micromachine/main/level/sprite/minia/track_2.png" alt="Aperçu du circuit 3">
-            <div class="shot-caption">Circuit 03 — virages serrés</div>
+            <a href="screen/jeu1.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 1 en taille réelle">
+              <img src="screen/jeu1.png" alt="Capture de course Micro Racer, scène 1" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 01</div>
           </article>
           <article class="shot">
-            <img src="https://raw.githubusercontent.com/johancathala/micromachine/main/level/sprite/minia/track_4.png" alt="Aperçu du circuit 4">
-            <div class="shot-caption">Circuit 04 — défi contre la montre</div>
+            <a href="screen/jeu2.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 2 en taille réelle">
+              <img src="screen/jeu2.png" alt="Capture de course Micro Racer, scène 2" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 02</div>
+          </article>
+          <article class="shot">
+            <a href="screen/jeu3.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 3 en taille réelle">
+              <img src="screen/jeu3.png" alt="Capture de course Micro Racer, scène 3" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 03</div>
+          </article>
+          <article class="shot">
+            <a href="screen/jeu4.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 4 en taille réelle">
+              <img src="screen/jeu4.png" alt="Capture de course Micro Racer, scène 4" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 04</div>
+          </article>
+          <article class="shot">
+            <a href="screen/jeu5.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 5 en taille réelle">
+              <img src="screen/jeu5.png" alt="Capture de course Micro Racer, scène 5" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 05</div>
+          </article>
+          <article class="shot">
+            <a href="screen/jeu6.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 6 en taille réelle">
+              <img src="screen/jeu6.png" alt="Capture de course Micro Racer, scène 6" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 06</div>
+          </article>
+          <article class="shot">
+            <a href="screen/jeu7.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 7 en taille réelle">
+              <img src="screen/jeu7.png" alt="Capture de course Micro Racer, scène 7" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 07</div>
+          </article>
+          <article class="shot">
+            <a href="screen/jeu8.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 8 en taille réelle">
+              <img src="screen/jeu8.png" alt="Capture de course Micro Racer, scène 8" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 08</div>
+          </article>
+          <article class="shot">
+            <a href="screen/jeu9.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 9 en taille réelle">
+              <img src="screen/jeu9.png" alt="Capture de course Micro Racer, scène 9" loading="lazy">
+            </a>
+            <div class="shot-caption">En piste — 09</div>
           </article>
         </div>
+        <p class="gallery-note">Cliquez sur une image pour l’afficher en grand.</p>
       </div>
     </section>
 
