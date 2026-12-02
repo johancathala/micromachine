@@ -1,6 +1,6 @@
 ---
 title: Politique de confidentialité – Micro Racer
-permalink: /private-policy/
+permalink: /privacy-policy/
 ---
 
 # Politique de confidentialité – Micro Racer
