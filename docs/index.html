@@ -103,7 +103,8 @@
     .platform .button { min-height: 44px; }
 
     .credits { border-top: 1px solid var(--line); }
-    .credits-card { max-width: 760px; margin-bottom: 16px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .credits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .credits-card { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
     .credits-card h3 { margin: 0 0 10px; font-size: 1.25rem; }
     .credits-card p { margin: 0; color: var(--muted); line-height: 1.7; }
     .credits-card p + p { margin-top: 12px; }
@@ -121,6 +122,7 @@
       .feature { min-height: 170px; }
       .feature h3 { margin-top: 32px; }
       .gallery { grid-template-columns: repeat(2, 1fr); }
+      .credits-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 620px) {
       .nav-inner, .container { width: min(100% - 28px, 1120px); }
@@ -212,53 +214,23 @@
         </div>
         <div class="gallery">
           <article class="shot">
-            <a href="screen/menu.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture du menu principal en taille réelle">
-              <img src="screen/menu.png" alt="Menu principal de Micro Racer" loading="lazy">
-            </a>
+            <a href="screen/menu.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture du menu principal en taille réelle"><img src="screen/menu.png" alt="Menu principal de Micro Racer" loading="lazy"></a>
             <div class="shot-caption">Le menu principal</div>
           </article>
           <article class="shot">
-            <a href="screen/selectVoiture.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture du choix de voiture en taille réelle">
-              <img src="screen/selectVoiture.png" alt="Écran de sélection des voitures" loading="lazy">
-            </a>
+            <a href="screen/selectVoiture.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture du choix de voiture en taille réelle"><img src="screen/selectVoiture.png" alt="Écran de sélection des voitures" loading="lazy"></a>
             <div class="shot-caption">Choisissez votre voiture</div>
           </article>
           <article class="shot">
-            <a href="screen/jeu1.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 1 en taille réelle">
-              <img src="screen/jeu1.png" alt="Capture de course Micro Racer, scène 1" loading="lazy">
-            </a>
+            <a href="screen/jeu1.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 1 en taille réelle"><img src="screen/jeu1.png" alt="Capture de course Micro Racer, scène 1" loading="lazy"></a>
             <div class="shot-caption">Sélectionnez votre circuit</div>
           </article>
-          <article class="shot">
-            <a href="screen/jeu3.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 3 en taille réelle">
-              <img src="screen/jeu3.png" alt="Capture de course Micro Racer, scène 3" loading="lazy">
-            </a>
-          </article>
-          <article class="shot">
-            <a href="screen/jeu4.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 4 en taille réelle">
-              <img src="screen/jeu4.png" alt="Capture de course Micro Racer, scène 4" loading="lazy">
-            </a>
-          </article>
-          <article class="shot">
-            <a href="screen/jeu5.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 5 en taille réelle">
-              <img src="screen/jeu5.png" alt="Capture de course Micro Racer, scène 5" loading="lazy">
-            </a>
-          </article>
-          <article class="shot">
-            <a href="screen/jeu7.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 7 en taille réelle">
-              <img src="screen/jeu7.png" alt="Capture de course Micro Racer, scène 7" loading="lazy">
-            </a>
-          </article>
-          <article class="shot">
-            <a href="screen/jeu8.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 8 en taille réelle">
-              <img src="screen/jeu8.png" alt="Capture de course Micro Racer, scène 8" loading="lazy">
-            </a>
-          </article>
-          <article class="shot">
-            <a href="screen/jeu9.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 9 en taille réelle">
-              <img src="screen/jeu9.png" alt="Capture de course Micro Racer, scène 9" loading="lazy">
-            </a>
-          </article>
+          <article class="shot"><a href="screen/jeu3.png" target="_blank" rel="noopener"><img src="screen/jeu3.png" alt="Capture de course Micro Racer, scène 3" loading="lazy"></a></article>
+          <article class="shot"><a href="screen/jeu4.png" target="_blank" rel="noopener"><img src="screen/jeu4.png" alt="Capture de course Micro Racer, scène 4" loading="lazy"></a></article>
+          <article class="shot"><a href="screen/jeu5.png" target="_blank" rel="noopener"><img src="screen/jeu5.png" alt="Capture de course Micro Racer, scène 5" loading="lazy"></a></article>
+          <article class="shot"><a href="screen/jeu7.png" target="_blank" rel="noopener"><img src="screen/jeu7.png" alt="Capture de course Micro Racer, scène 7" loading="lazy"></a></article>
+          <article class="shot"><a href="screen/jeu8.png" target="_blank" rel="noopener"><img src="screen/jeu8.png" alt="Capture de course Micro Racer, scène 8" loading="lazy"></a></article>
+          <article class="shot"><a href="screen/jeu9.png" target="_blank" rel="noopener"><img src="screen/jeu9.png" alt="Capture de course Micro Racer, scène 9" loading="lazy"></a></article>
         </div>
         <p class="gallery-note">Cliquez sur une image pour l’afficher en grand.</p>
       </div>
@@ -299,16 +271,28 @@
             <h2>Crédits des ressources</h2>
           </div>
         </div>
-        <article class="credits-card">
-          <h3>Modern Exteriors — LimeZu</h3>
-          <p>Une partie des éléments graphiques du jeu provient de <a href="https://limezu.itch.io/modernexteriors" target="_blank" rel="noopener noreferrer">Modern Exteriors, créé par LimeZu</a>. L’asset a été acheté et est utilisé conformément aux conditions de sa licence. Merci à LimeZu pour ces ressources.</p>
-        </article>
-        <article class="credits-card">
-          <h3>Effets sonores — LaSonothèque</h3>
-          <p>Micro Racer utilise des effets sonores téléchargés depuis <a href="https://lasonotheque.org" target="_blank" rel="noopener noreferrer">LaSonothèque</a>, un site créé par Joseph Sardin. Les fichiers sont utilisés selon les conditions applicables à leurs fiches et l’attestation de licence obtenue pour le projet.</p>
-          <p><a href="licenses/Attestation%20de%20licence%20LaSonotheque%205NTYR-YX588.pdf" target="_blank" rel="noopener noreferrer">Consulter l’attestation de licence LaSonothèque (PDF)</a> · <a href="https://lasonotheque.org/licences.html" target="_blank" rel="noopener noreferrer">Générateur de licence</a></p>
-        </article>
-        <p class="gallery-note">Cette rubrique sera complétée avec les crédits des autres créateurs d’assets, d’effets sonores et de musique au fur et à mesure de leur vérification.</p>
+        <div class="credits-grid">
+          <article class="credits-card">
+            <h3>Godot Engine</h3>
+            <p>Micro Racer utilise <a href="https://godotengine.org/" target="_blank" rel="noopener noreferrer">Godot Engine</a> sous licence MIT/Expat.</p>
+            <p><a href="licenses/godot_LICENSE.txt" target="_blank" rel="noopener noreferrer">Consulter la licence MIT</a> · <a href="licenses/godot_AUTHORS.md" target="_blank" rel="noopener noreferrer">Liste des auteurs</a></p>
+          </article>
+          <article class="credits-card">
+            <h3>Modern Exteriors — LimeZu</h3>
+            <p>Une partie des éléments graphiques du jeu provient de <a href="https://limezu.itch.io/modernexteriors" target="_blank" rel="noopener noreferrer">Modern Exteriors, créé par LimeZu</a>. L’asset a été acheté et est utilisé conformément aux conditions de sa licence.</p>
+          </article>
+          <article class="credits-card">
+            <h3>Effets sonores — LaSonothèque</h3>
+            <p>Micro Racer utilise des effets sonores téléchargés depuis <a href="https://lasonotheque.org" target="_blank" rel="noopener noreferrer">LaSonothèque</a>, un site créé par Joseph Sardin.</p>
+            <p><a href="licenses/Attestation%20de%20licence%20LaSonotheque%205NTYR-YX588.pdf" target="_blank" rel="noopener noreferrer">Consulter l’attestation de licence LaSonothèque (PDF)</a></p>
+          </article>
+          <article class="credits-card">
+            <h3>Notices tierces</h3>
+            <p><a href="../LICENSE.txt" target="_blank" rel="noopener noreferrer">Consulter les notices de distribution</a> · <a href="licenses/asset-attributions.md" target="_blank" rel="noopener noreferrer">Inventaire des assets</a></p>
+            <p>Jolt Physics n’est pas crédité comme dépendance active, car il n’est pas utilisé par les scènes 2D du jeu.</p>
+          </article>
+        </div>
+        <p class="gallery-note">Cette rubrique sera complétée avec les crédits des autres créateurs au fur et à mesure de leur vérification.</p>
       </div>
     </section>
   </main>
