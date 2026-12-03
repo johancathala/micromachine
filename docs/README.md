@@ -32,3 +32,12 @@ Cet asset a été acheté. Selon sa licence fournie :
 - modification et utilisation dans des projets commerciaux ou non commerciaux autorisées ;
 - redistribution ou revente séparée de l’asset interdite ;
 - crédit requis avec le lien vers la page LimeZu.
+
+### Effets sonores — LaSonothèque
+
+Plusieurs effets sonores proviennent de [LaSonothèque](https://lasonotheque.org),
+créée par Joseph Sardin. Micro Racer utilise ces sons conformément aux conditions
+indiquées sur leurs fiches et à l’attestation de licence générée pour le projet.
+
+- [Attestation de licence LaSonothèque](licenses/Attestation%20de%20licence%20LaSonotheque%205NTYR-YX588.pdf)
+- [Générateur de licence LaSonothèque](https://lasonotheque.org/licences.html)
