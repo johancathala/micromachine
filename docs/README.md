@@ -2,9 +2,13 @@
 
 Jeu de course développé avec Godot. Cette page présente le projet et ses téléchargements.
 
+## Présentation
+
+Micro Racer propose plusieurs véhicules, circuits et modes de course.
+
 ## Télécharger
 
-Les dernières versions sont disponibles sur la page des [Releases](https://github.com/johancathala/micromachine/releases/latest).
+Les dernières versions sont disponibles sur la page des [Releases](https://johancathala.github.io/micromachine/#telechargement).
 
 - Windows : installeur
 - macOS : archive ZIP
@@ -16,6 +20,15 @@ Le projet utilise Godot 4.7 avec le moteur de rendu Compatibility.
 
 ## Crédits des assets
 
-Une partie des éléments graphiques de Micro Racer provient de **Modern Exteriors** de LimeZu. Cet asset a été acheté et est utilisé dans le jeu conformément à la licence fournie par l’auteur. Le crédit et le lien vers la page de l’asset sont requis : [LimeZu — Modern Exteriors](https://limezu.itch.io/modernexteriors).
+Lien vers les [Crédits](https://johancathala.github.io/micromachine/#credits).
 
-Les autres ressources tierces peuvent avoir leurs propres auteurs et conditions de licence ; ce crédit ne couvre que Modern Exteriors.
+### Modern Exteriors — LimeZu
+
+Une partie des éléments graphiques provient de [Modern Exteriors](https://limezu.itch.io/modernexteriors),
+créé par [LimeZu](https://limezu.itch.io).
+
+Cet asset a été acheté. Selon sa licence fournie :
+
+- modification et utilisation dans des projets commerciaux ou non commerciaux autorisées ;
+- redistribution ou revente séparée de l’asset interdite ;
+- crédit requis avec le lien vers la page LimeZu.
