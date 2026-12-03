@@ -102,6 +102,12 @@
     .platform small { margin-top: 4px; color: var(--muted); }
     .platform .button { min-height: 44px; }
 
+    .credits { border-top: 1px solid var(--line); }
+    .credits-card { max-width: 760px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .credits-card h3 { margin: 0 0 10px; font-size: 1.25rem; }
+    .credits-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .credits-card a { color: var(--text); }
+
     footer { padding: 32px 0; color: var(--muted); }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
 
@@ -138,6 +144,7 @@
         <a href="#presentation">Présentation</a>
         <a href="#captures">Captures d’écran</a>
         <a href="#telechargement">Télécharger</a>
+        <a href="#credits">Crédits</a>
       </div>
     </div>
   </nav>
@@ -148,7 +155,7 @@
         <div>
           <div class="eyebrow">Course arcade • Version 0.2</div>
           <h1>Micro <span>Racer</span></h1>
-          <p class="lead">Prenez le volant, choisissez votre voiture et foncez sur des circuits miniatures. Maîtrisez votre trajectoire, négociez les virages et donnez tout pour franchir la ligne d’arrivée&nbsp;!</p>
+          <p class="lead">Prenez le volant, choisissez votre voiture et foncez sur des circuits miniatures. Maîtrisez votre trajectoire, négociez les virages et donnez tout pour franchir la ligne d’arrivée.</p>
           <div class="actions">
             <a class="button primary" href="https://github.com/johancathala/micromachine/releases/download/v0.2.0/MicroRacerSetup-Windows.exe">
               Télécharger pour Windows
@@ -230,31 +237,26 @@
             <a href="screen/jeu4.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 4 en taille réelle">
               <img src="screen/jeu4.png" alt="Capture de course Micro Racer, scène 4" loading="lazy">
             </a>
-         
           </article>
           <article class="shot">
             <a href="screen/jeu5.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 5 en taille réelle">
               <img src="screen/jeu5.png" alt="Capture de course Micro Racer, scène 5" loading="lazy">
             </a>
-        
           </article>
           <article class="shot">
             <a href="screen/jeu7.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 7 en taille réelle">
               <img src="screen/jeu7.png" alt="Capture de course Micro Racer, scène 7" loading="lazy">
             </a>
-        
           </article>
           <article class="shot">
             <a href="screen/jeu8.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 8 en taille réelle">
               <img src="screen/jeu8.png" alt="Capture de course Micro Racer, scène 8" loading="lazy">
             </a>
-          
           </article>
           <article class="shot">
             <a href="screen/jeu9.png" target="_blank" rel="noopener" aria-label="Ouvrir la capture de jeu 9 en taille réelle">
               <img src="screen/jeu9.png" alt="Capture de course Micro Racer, scène 9" loading="lazy">
             </a>
-        
           </article>
         </div>
         <p class="gallery-note">Cliquez sur une image pour l’afficher en grand.</p>
@@ -285,6 +287,22 @@
             <a class="button" href="https://github.com/johancathala/micromachine/releases/download/v0.2.0/MicroRacer-MacOS.zip">Télécharger</a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="credits" id="credits">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Merci aux créateurs</div>
+            <h2>Crédits des ressources</h2>
+          </div>
+        </div>
+        <article class="credits-card">
+          <h3>Modern Exteriors — LimeZu</h3>
+          <p>Une partie des éléments graphiques du jeu provient de <a href="https://limezu.itch.io/modernexteriors" target="_blank" rel="noopener noreferrer">Modern Exteriors, créé par LimeZu</a>. L’asset a été acheté et est utilisé conformément aux conditions de sa licence. Merci à LimeZu pour ces ressources.</p>
+        </article>
+        <p class="gallery-note">Cette rubrique sera complétée avec les crédits des autres créateurs d’assets, d’effets sonores et de musique au fur et à mesure de leur vérification.</p>
       </div>
     </section>
   </main>
