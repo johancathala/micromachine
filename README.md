@@ -1,6 +1,8 @@
-# Micromachine
+# Micro Racer
 
 Jeu de course **Micro Racer**, développé avec Godot.
+
+> **README complet :** [voir `docs/README.md`](docs/README.md).
 
 ## Présentation
 
@@ -13,6 +15,10 @@ Les dernières versions sont disponibles sur la page des [Releases](https://gith
 - Windows : installeur
 - macOS : archive ZIP
 - Linux : archive ZIP
+
+## Crédits
+
+Une partie des éléments graphiques provient de **Modern Exteriors** de LimeZu, utilisé dans le jeu sous la licence achetée. Crédit demandé par l’auteur : [LimeZu — Modern Exteriors](https://limezu.itch.io/modernexteriors).
 
 ## Développement
 
