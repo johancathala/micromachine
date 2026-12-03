@@ -211,7 +211,15 @@ func _join(device_type: String, device_id: int) -> void:
 
 	var nickname := ""
 
-	if device_type == "keyboard" and device_id == 0:
+	if race_config.is_career():
+		var career_data := SaveManager.get_career(race_config.career_id)
+
+		if career_data.is_empty() or String(career_data.get("name", "")).is_empty():
+			push_error("CarSelection : nom de la carrière introuvable.")
+			return
+
+		nickname = String(career_data["name"])
+	elif device_type == "keyboard" and device_id == 0:
 		nickname = SaveManager.get_nickname()
 	else:
 		nickname = SaveManager.get_player_nickname(device_type, device_id)
