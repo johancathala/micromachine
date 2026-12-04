@@ -17,4 +17,6 @@ Cet inventaire est provisoire. Les noms de fichiers aident à repérer les sourc
 
 ## Méthode de mise à jour
 
+La liste exhaustive des fichiers d’assets, avec leurs références aux scènes/ressources et les fichiers sans référence repérée, est disponible dans [asset-usage.md](./asset-usage.md).
+
 Pour chaque ressource, relever : chemin exact, titre, auteur, URL d’origine, version et texte de licence, permission de redistribution, obligation de crédit et preuve conservée. Cet inventaire ne vaut pas licence globale du projet.
