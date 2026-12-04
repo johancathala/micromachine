@@ -15,169 +15,170 @@ Inventaire généré à partir des fichiers présents dans le dépôt. Il sert �
 - Recherche des chemins `res://` dans les scripts GDScript, scènes `.tscn`, ressources `.tres`, shaders, configurations et fichiers JSON du projet ; les caches `.godot/`, les fichiers de construction `build/` et les métadonnées `.import` ne sont pas traités comme des références d’utilisation.
 - Résolution des UID de projet depuis les métadonnées `.import` lorsque la configuration ne contient pas de chemin `res://`. Les aperçus `level/sprite/minia/track_<id>.png` sont rattachés au chargement par motif dans `TrackCatalog.gd`.
 - La colonne « Référencé depuis » indique les fichiers qui portent directement la ressource (ou le motif/UID constaté), pas nécessairement que chaque scène parente est atteignable dans une partie jouée. Les outils de génération et les références construites autrement peuvent échapper à la recherche ; vérifier manuellement avant de conclure qu’un fichier est inutilisé.
+- La colonne « Licence » est renseignée uniquement pour les assets dont l’utilisation est constatée. « Inconnu » signifie qu’aucune licence n’a encore été identifiée pour l’asset.
 - Les images de `docs/screen/` sont des captures/documentation, pas des ressources du jeu. Elles sont listées ci-dessous si aucune scène ou configuration ne les référence.
 
 ## Fichiers référencés
 
-| Fichier | Référencé depuis |
-|---|---|
-| `audio/atmosphere/bruitFondChill.mp3` | `audio/AudioManager.tscn` |
-| `audio/event/Applaudissements concert bar.mp3` | `audio/AudioManager.tscn` |
-| `audio/event/departF1.mp3` | `audio/AudioManager.tscn` |
-| `audio/event/Feu d artifice_cut.mp3` | `audio/AudioManager.tscn` |
-| `audio/event/generiqueF1.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/alex-morgan-mood-emotional-cinematic-background-music.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/ambiance-moderne.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/ambient-background-music.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/atlasaudio-atmosphere.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/atlasaudio-chill-vibe.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/chill-vibe-beat.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/courant-astral.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/folk_tales-vibe-good-vibes.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/jonasblakewood-vibe-vibe-music.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/leberch-cozy-ambience.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/leberch-lo-fi-chill.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/Moon-Wisper.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/nighttime-ambiance.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/ouverture-cyberntique.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/prettyjohn1-vibe.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/sub_clair-lofi-background.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/synthwave-dominion.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/the_mountain-vibe-song.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/velariomusic-chill-vibe.mp3` | `audio/AudioManager.tscn` |
-| `audio/music/vibemode-summer-vibe-summer.mp3` | `audio/AudioManager.tscn` |
-| `audio/sfx/clickBtt1.mp3` | `audio/AudioManager.tscn` |
-| `audio/sfx/clickBtt2.mp3` | `audio/AudioManager.tscn` |
-| `audio/sfx/clickBtt4.mp3` | `audio/AudioManager.tscn` |
-| `audio/sfx/effetMenu2.mp3` | `audio/AudioManager.tscn` |
-| `effects/sound/engine_acc/0_accelVoiture2.mp3` | `perso/car/model/Police.tscn` |
-| `effects/sound/engine_acc/auto-406601.mp3` | `perso/car/model/Ferrari.tscn`<br>`perso/car/model/Porche.tscn` |
-| `effects/sound/engine_acc/engine-revving-long.mp3` | `perso/car/model/Clio.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/SaxoBic.tscn` |
-| `effects/sound/engine_acc/Low Motorcycle.mp3` | `perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Poubelle.tscn` |
-| `effects/sound/engine_acc/Porsches_911.mp3` | `perso/car/model/BMW.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn` |
-| `effects/sound/engine_idle/Aggressive Motorcycle.mp3` | `perso/car/model/Police.tscn` |
-| `effects/sound/engine_idle/auto-engine-running-151384.mp3` | `perso/car/model/Clio.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/SaxoBic.tscn` |
-| `effects/sound/engine_idle/Low Motorcycle.mp3` | `perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Poubelle.tscn` |
-| `effects/sound/engine_idle/maserati-quattroporte.mp3` | `perso/car/model/Ferrari.tscn`<br>`perso/car/model/Porche.tscn` |
-| `effects/sound/engine_idle/rally-car-idle-loop-17.mp3` | `perso/car/model/BMW.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn` |
-| `effects/sound/engine_max/auto-406601.mp3` | `perso/car/model/Ferrari.tscn`<br>`perso/car/model/Porche.tscn` |
-| `effects/sound/engine_max/engine-revving-long.mp3` | `perso/car/model/Clio.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/SaxoBic.tscn` |
-| `effects/sound/engine_max/Low Motorcycle.mp3` | `perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Poubelle.tscn` |
-| `effects/sound/engine_max/Porsches_911.mp3` | `perso/car/model/BMW.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn`<br>`perso/car/model/Police.tscn` |
-| `effects/sound/explode/Explosion_forte.mp3` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sound/explode/yodguard-short-energy-beam-shot-1-482495.mp3` | `effects/scene/CarAnimation.tscn` |
-| `effects/sound/plouf/heavy-large-object-falls-into.mp3` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Animated_sheets_32x32/Flame_4_32x32.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Animated_sheets_32x32/Flame_6_32x32.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion1.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion10.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion2.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion3.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion4.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion5.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion6.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion7.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion8.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Circle_explosion/Circle_explosion9.png` | `effects/scene/CarAnimation.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors1.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors10.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors2.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors3.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors4.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors5.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors6.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors7.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors8.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Explosion_two_colors/Explosion_two_colors9.png` | `level/scene/Baril_toxic.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion1.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion10.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion2.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion3.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion4.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion5.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion6.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion7.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion8.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `effects/sprite/Nuclear_explosion/Nuclear_explosion9.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `icone.png` | `project.godot (UID)` |
-| `level/sound/feuPassageRouge1.mp3` | `level/scene/RaceStartLights.tscn` |
-| `level/sound/feuPassageRouge2.mp3` | `level/scene/RaceStartLights.tscn` |
-| `level/sprite/minia/classique.png` | `ui/scene/RaceSetup.tscn` |
-| `level/sprite/minia/track_0.png` | `level/track/TrackCatalog.gd (chemin dynamique)` |
-| `level/sprite/minia/track_1.png` | `level/track/TrackCatalog.gd (chemin dynamique)` |
-| `level/sprite/minia/track_2.png` | `level/track/TrackCatalog.gd (chemin dynamique)` |
-| `level/sprite/minia/track_4.png` | `level/track/TrackCatalog.gd (chemin dynamique)` |
-| `level/sprite/Modern_Exteriors_arbre_Tileset_32x32.png` | `level/sprite/tilemap/0_arbre.tscn` |
-| `level/sprite/Modern_Exteriors_bat1_Tileset_32x32.png` | `level/sprite/tilemap/0_batiments.tscn` |
-| `level/sprite/Modern_Exteriors_Chaussée1_Tileset_32x32.png` | `level/scene/RaceStartLight.tscn`<br>`level/sprite/tilemap/_2_asphalte.tscn`<br>`level/sprite/tilemap/_4_herbe.tscn` |
-| `level/sprite/T_VFX_Glow_1_1.PNG` | `level/scene/RaceStartLightsMap.tscn` |
-| `level/sprite/tilemap/0_baril_toxic2.png` | `level/scene/Baril_toxic.tscn` |
-| `level/sprite/tilemap/0_citerne.png` | `level/scene/ExplosiveObstacle.tscn` |
-| `level/sprite/tilemap/0_eau.png` | `level/sprite/tilemap/0_eau.tscn` |
-| `level/sprite/tilemap/feux.png` | `level/sprite/tilemap/0_feu.tscn` |
-| `level/sprite/tilemap/mur.png` | `level/sprite/tilemap/mur.tscn` |
-| `level/sprite/tilemap/panneau.png` | `level/sprite/tilemap/0_feu.tscn` |
-| `level/sprite/tilemap/pneu_sac.png` | `level/sprite/tilemap/pneu_sac.tscn` |
-| `level/sprite/tilsetRacingJC.png` | `level/sprite/tilemap/_1_vibreur.tscn`<br>`level/sprite/tilemap/_2_asphalte.tscn`<br>`level/sprite/tilemap/_3_gravel.tscn` |
-| `perso/car/sound/4_crash.mp3` | `perso/car/model/BMW.tscn`<br>`perso/car/model/Clio.tscn`<br>`perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/Ferrari.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/Police.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Porche.tscn`<br>`perso/car/model/Poubelle.tscn`<br>`perso/car/model/SaxoBic.tscn` |
-| `perso/car/sound/VEHSkid_Crissement de pneus 3 (ID 2370)_LaSonotheque.fr.wav` | `perso/car/model/BMW.tscn`<br>`perso/car/model/Clio.tscn`<br>`perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/Ferrari.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/Police.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Porche.tscn`<br>`perso/car/model/Poubelle.tscn`<br>`perso/car/model/SaxoBic.tscn` |
-| `perso/car/sprite/BMW.png` | `perso/car/definition/BMW.tres` |
-| `perso/car/sprite/Cars_32x32/Car_2_complete_32x32_2.png` | `perso/car/model/Laguna.tscn` |
-| `perso/car/sprite/Cars_32x32/Car_2_complete_32x32_8.png` | `perso/car/model/Police.tscn` |
-| `perso/car/sprite/Cars_32x32/Car_2_complete_32x32_9.png` | `perso/car/model/Police.tscn` |
-| `perso/car/sprite/Cars_32x32/Car_3_32x32_1.png` | `perso/car/model/BMW.tscn` |
-| `perso/car/sprite/Cars_32x32/Car_3_32x32_5.png` | `perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Poubelle.tscn` |
-| `perso/car/sprite/Cars_32x32/Car_4_32x32_4.png` | `perso/car/model/Clio.tscn` |
-| `perso/car/sprite/Cars_32x32/Car_4_32x32_7_down_exp.png` | `perso/car/model/ClioPrepa.tscn` |
-| `perso/car/sprite/Cars_32x32/Car_5_32x32_4.png` | `perso/car/model/Ferrari.tscn` |
-| `perso/car/sprite/Cars_32x32/gti.png` | `perso/car/model/GTI.tscn` |
-| `perso/car/sprite/Cars_32x32/porche.png` | `perso/car/model/Porche.tscn` |
-| `perso/car/sprite/Cars_32x32/saxoBix_down.png` | `perso/car/model/SaxoBic.tscn` |
-| `perso/car/sprite/clio.png` | `perso/car/definition/Clio.tres` |
-| `perso/car/sprite/ClioPrepa.png` | `perso/car/definition/ClioPrepa.tres` |
-| `perso/car/sprite/dacia.png` | `perso/car/definition/Dacia.tres` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval1.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval10.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval2.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval3.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval4.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval5.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval6.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval7.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval8.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval9.png` | `effects/scene/CarAnimation.tscn` |
-| `perso/car/sprite/f1.png` | `perso/car/model/F1.tscn`<br>`perso/car/model/MacLaren.tscn` |
-| `perso/car/sprite/f1_preview.png` | `perso/car/definition/F1.tres`<br>`perso/car/definition/MacLaren.tres` |
-| `perso/car/sprite/ferrari.png` | `perso/car/definition/Ferrari.tres` |
-| `perso/car/sprite/Fire_Truck_32x32/Fire_Truck_2_Going_Down_32x32.png` | `perso/car/model/Pompier.tscn` |
-| `perso/car/sprite/GTI.png` | `perso/car/definition/GTI.tres` |
-| `perso/car/sprite/laguna.png` | `perso/car/definition/Laguna.tres` |
-| `perso/car/sprite/police.png` | `perso/car/definition/Police.tres` |
-| `perso/car/sprite/pompier.png` | `perso/car/definition/Pompier.tres` |
-| `perso/car/sprite/porche.png` | `perso/car/definition/Porche.tres` |
-| `perso/car/sprite/poubelle.png` | `perso/car/definition/Poubelle.tres` |
-| `perso/car/sprite/saxo.png` | `perso/car/definition/SaxoBic.tres` |
-| `perso/car/sprite/Trash_Truck_32x32/Trash_Truck_Going_Down_32x32.png` | `perso/car/model/Poubelle.tscn` |
-| `projectile/sprite/LASRGun_Blaster star wars 4.ogg` | `projectile/projectile.tscn (UID)` |
-| `projectile/sprite/ProjectileSpriteSheet.png` | `projectile/projectile.tscn (UID)` |
-| `ui/sprite/loading1/frame_19_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_20_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_21_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_22_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_23_delay-0.6s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_24_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_25_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_26_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_27_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_28_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_29_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_30_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_31_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_32_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_33_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_34_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_35_delay-0.04s.png` | `ui/scene/Main.tscn` |
-| `ui/sprite/loading1/frame_36_delay-0.04s.png` | `ui/scene/Main.tscn` |
+| Fichier | Référencé depuis | Licence |
+|---|---|---|
+| `audio/atmosphere/bruitFondChill.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/event/Applaudissements concert bar.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/event/departF1.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/event/Feu d artifice_cut.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/event/generiqueF1.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/alex-morgan-mood-emotional-cinematic-background-music.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/ambiance-moderne.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/ambient-background-music.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/atlasaudio-atmosphere.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/atlasaudio-chill-vibe.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/chill-vibe-beat.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/courant-astral.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/folk_tales-vibe-good-vibes.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/jonasblakewood-vibe-vibe-music.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/leberch-cozy-ambience.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/leberch-lo-fi-chill.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/Moon-Wisper.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/nighttime-ambiance.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/ouverture-cyberntique.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/prettyjohn1-vibe.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/sub_clair-lofi-background.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/synthwave-dominion.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/the_mountain-vibe-song.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/velariomusic-chill-vibe.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/music/vibemode-summer-vibe-summer.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/sfx/clickBtt1.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/sfx/clickBtt2.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/sfx/clickBtt4.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `audio/sfx/effetMenu2.mp3` | `audio/AudioManager.tscn` | Inconnu |
+| `effects/sound/engine_acc/0_accelVoiture2.mp3` | `perso/car/model/Police.tscn` | Inconnu |
+| `effects/sound/engine_acc/auto-406601.mp3` | `perso/car/model/Ferrari.tscn`<br>`perso/car/model/Porche.tscn` | Inconnu |
+| `effects/sound/engine_acc/engine-revving-long.mp3` | `perso/car/model/Clio.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/SaxoBic.tscn` | Inconnu |
+| `effects/sound/engine_acc/Low Motorcycle.mp3` | `perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Poubelle.tscn` | Inconnu |
+| `effects/sound/engine_acc/Porsches_911.mp3` | `perso/car/model/BMW.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn` | Inconnu |
+| `effects/sound/engine_idle/Aggressive Motorcycle.mp3` | `perso/car/model/Police.tscn` | Inconnu |
+| `effects/sound/engine_idle/auto-engine-running-151384.mp3` | `perso/car/model/Clio.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/SaxoBic.tscn` | Inconnu |
+| `effects/sound/engine_idle/Low Motorcycle.mp3` | `perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Poubelle.tscn` | Inconnu |
+| `effects/sound/engine_idle/maserati-quattroporte.mp3` | `perso/car/model/Ferrari.tscn`<br>`perso/car/model/Porche.tscn` | Inconnu |
+| `effects/sound/engine_idle/rally-car-idle-loop-17.mp3` | `perso/car/model/BMW.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn` | Inconnu |
+| `effects/sound/engine_max/auto-406601.mp3` | `perso/car/model/Ferrari.tscn`<br>`perso/car/model/Porche.tscn` | Inconnu |
+| `effects/sound/engine_max/engine-revving-long.mp3` | `perso/car/model/Clio.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/SaxoBic.tscn` | Inconnu |
+| `effects/sound/engine_max/Low Motorcycle.mp3` | `perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Poubelle.tscn` | Inconnu |
+| `effects/sound/engine_max/Porsches_911.mp3` | `perso/car/model/BMW.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn`<br>`perso/car/model/Police.tscn` | Inconnu |
+| `effects/sound/explode/Explosion_forte.mp3` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sound/explode/yodguard-short-energy-beam-shot-1-482495.mp3` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sound/plouf/heavy-large-object-falls-into.mp3` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `effects/sprite/Animated_sheets_32x32/Flame_4_32x32.png` | `level/scene/Baril_toxic.tscn` | Inconnu |
+| `effects/sprite/Animated_sheets_32x32/Flame_6_32x32.png` | `level/scene/ExplosiveObstacle.tscn` | Inconnu |
+| `effects/sprite/Circle_explosion/Circle_explosion1.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion10.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion2.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion3.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion4.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion5.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion6.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion7.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion8.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Circle_explosion/Circle_explosion9.png` | `effects/scene/CarAnimation.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors1.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors10.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors2.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors3.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors4.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors5.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors6.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors7.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors8.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Explosion_two_colors/Explosion_two_colors9.png` | `level/scene/Baril_toxic.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion1.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion10.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion2.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion3.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion4.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion5.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion6.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion7.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion8.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `effects/sprite/Nuclear_explosion/Nuclear_explosion9.png` | `level/scene/ExplosiveObstacle.tscn` | [Licence CraftPix](https://craftpix.net/file-licenses/) |
+| `icone.png` | `project.godot (UID)` | Inconnu |
+| `level/sound/feuPassageRouge1.mp3` | `level/scene/RaceStartLights.tscn` | Inconnu |
+| `level/sound/feuPassageRouge2.mp3` | `level/scene/RaceStartLights.tscn` | Inconnu |
+| `level/sprite/minia/classique.png` | `ui/scene/RaceSetup.tscn` | Inconnu |
+| `level/sprite/minia/track_0.png` | `level/track/TrackCatalog.gd (chemin dynamique)` | Inconnu |
+| `level/sprite/minia/track_1.png` | `level/track/TrackCatalog.gd (chemin dynamique)` | Inconnu |
+| `level/sprite/minia/track_2.png` | `level/track/TrackCatalog.gd (chemin dynamique)` | Inconnu |
+| `level/sprite/minia/track_4.png` | `level/track/TrackCatalog.gd (chemin dynamique)` | Inconnu |
+| `level/sprite/Modern_Exteriors_arbre_Tileset_32x32.png` | `level/sprite/tilemap/0_arbre.tscn` | [LimeZu — Modern Exteriors](./limezu-modern-exteriors.md) |
+| `level/sprite/Modern_Exteriors_bat1_Tileset_32x32.png` | `level/sprite/tilemap/0_batiments.tscn` | [LimeZu — Modern Exteriors](./limezu-modern-exteriors.md) |
+| `level/sprite/Modern_Exteriors_Chaussée1_Tileset_32x32.png` | `level/scene/RaceStartLight.tscn`<br>`level/sprite/tilemap/_2_asphalte.tscn`<br>`level/sprite/tilemap/_4_herbe.tscn` | [LimeZu — Modern Exteriors](./limezu-modern-exteriors.md) |
+| `level/sprite/T_VFX_Glow_1_1.PNG` | `level/scene/RaceStartLightsMap.tscn` | Inconnu |
+| `level/sprite/tilemap/0_baril_toxic2.png` | `level/scene/Baril_toxic.tscn` | Inconnu |
+| `level/sprite/tilemap/0_citerne.png` | `level/scene/ExplosiveObstacle.tscn` | Inconnu |
+| `level/sprite/tilemap/0_eau.png` | `level/sprite/tilemap/0_eau.tscn` | Inconnu |
+| `level/sprite/tilemap/feux.png` | `level/sprite/tilemap/0_feu.tscn` | Inconnu |
+| `level/sprite/tilemap/mur.png` | `level/sprite/tilemap/mur.tscn` | Inconnu |
+| `level/sprite/tilemap/panneau.png` | `level/sprite/tilemap/0_feu.tscn` | Inconnu |
+| `level/sprite/tilemap/pneu_sac.png` | `level/sprite/tilemap/pneu_sac.tscn` | Inconnu |
+| `level/sprite/tilsetRacingJC.png` | `level/sprite/tilemap/_1_vibreur.tscn`<br>`level/sprite/tilemap/_2_asphalte.tscn`<br>`level/sprite/tilemap/_3_gravel.tscn` | Inconnu |
+| `perso/car/sound/4_crash.mp3` | `perso/car/model/BMW.tscn`<br>`perso/car/model/Clio.tscn`<br>`perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/Ferrari.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/Police.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Porche.tscn`<br>`perso/car/model/Poubelle.tscn`<br>`perso/car/model/SaxoBic.tscn` | Inconnu |
+| `perso/car/sound/VEHSkid_Crissement de pneus 3 (ID 2370)_LaSonotheque.fr.wav` | `perso/car/model/BMW.tscn`<br>`perso/car/model/Clio.tscn`<br>`perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/F1.tscn`<br>`perso/car/model/Ferrari.tscn`<br>`perso/car/model/GTI.tscn`<br>`perso/car/model/Laguna.tscn`<br>`perso/car/model/MacLaren.tscn`<br>`perso/car/model/Police.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Porche.tscn`<br>`perso/car/model/Poubelle.tscn`<br>`perso/car/model/SaxoBic.tscn` | [Attestation LaSonothèque](./Attestation%20de%20licence%20LaSonotheque%205NTYR-YX588.pdf) (ID 2370 à confirmer) |
+| `perso/car/sprite/BMW.png` | `perso/car/definition/BMW.tres` | Inconnu |
+| `perso/car/sprite/Cars_32x32/Car_2_complete_32x32_2.png` | `perso/car/model/Laguna.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/Car_2_complete_32x32_8.png` | `perso/car/model/Police.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/Car_2_complete_32x32_9.png` | `perso/car/model/Police.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/Car_3_32x32_1.png` | `perso/car/model/BMW.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/Car_3_32x32_5.png` | `perso/car/model/ClioPrepa.tscn`<br>`perso/car/model/Dacia.tscn`<br>`perso/car/model/Pompier.tscn`<br>`perso/car/model/Poubelle.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/Car_4_32x32_4.png` | `perso/car/model/Clio.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/Car_4_32x32_7_down_exp.png` | `perso/car/model/ClioPrepa.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/Car_5_32x32_4.png` | `perso/car/model/Ferrari.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/gti.png` | `perso/car/model/GTI.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/porche.png` | `perso/car/model/Porche.tscn` | Inconnu |
+| `perso/car/sprite/Cars_32x32/saxoBix_down.png` | `perso/car/model/SaxoBic.tscn` | Inconnu |
+| `perso/car/sprite/clio.png` | `perso/car/definition/Clio.tres` | Inconnu |
+| `perso/car/sprite/ClioPrepa.png` | `perso/car/definition/ClioPrepa.tres` | Inconnu |
+| `perso/car/sprite/dacia.png` | `perso/car/definition/Dacia.tres` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval1.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval10.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval2.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval3.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval4.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval5.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval6.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval7.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval8.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/explosion_blue_oval/Explosion_blue_oval9.png` | `effects/scene/CarAnimation.tscn` | Inconnu |
+| `perso/car/sprite/f1.png` | `perso/car/model/F1.tscn`<br>`perso/car/model/MacLaren.tscn` | Inconnu |
+| `perso/car/sprite/f1_preview.png` | `perso/car/definition/F1.tres`<br>`perso/car/definition/MacLaren.tres` | Inconnu |
+| `perso/car/sprite/ferrari.png` | `perso/car/definition/Ferrari.tres` | Inconnu |
+| `perso/car/sprite/Fire_Truck_32x32/Fire_Truck_2_Going_Down_32x32.png` | `perso/car/model/Pompier.tscn` | Inconnu |
+| `perso/car/sprite/GTI.png` | `perso/car/definition/GTI.tres` | Inconnu |
+| `perso/car/sprite/laguna.png` | `perso/car/definition/Laguna.tres` | Inconnu |
+| `perso/car/sprite/police.png` | `perso/car/definition/Police.tres` | Inconnu |
+| `perso/car/sprite/pompier.png` | `perso/car/definition/Pompier.tres` | Inconnu |
+| `perso/car/sprite/porche.png` | `perso/car/definition/Porche.tres` | Inconnu |
+| `perso/car/sprite/poubelle.png` | `perso/car/definition/Poubelle.tres` | Inconnu |
+| `perso/car/sprite/saxo.png` | `perso/car/definition/SaxoBic.tres` | Inconnu |
+| `perso/car/sprite/Trash_Truck_32x32/Trash_Truck_Going_Down_32x32.png` | `perso/car/model/Poubelle.tscn` | Inconnu |
+| `projectile/sprite/LASRGun_Blaster star wars 4.ogg` | `projectile/projectile.tscn (UID)` | Inconnu |
+| `projectile/sprite/ProjectileSpriteSheet.png` | `projectile/projectile.tscn (UID)` | Inconnu |
+| `ui/sprite/loading1/frame_19_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_20_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_21_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_22_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_23_delay-0.6s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_24_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_25_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_26_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_27_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_28_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_29_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_30_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_31_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_32_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_33_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_34_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_35_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
+| `ui/sprite/loading1/frame_36_delay-0.04s.png` | `ui/scene/Main.tscn` | Inconnu |
 
 ## Sans référence détectée
 
