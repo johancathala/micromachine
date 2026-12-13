@@ -6,7 +6,8 @@ class_name PlayerCarPicker
 # commandes (clavier ou manette), en même temps que les autres :
 #   gauche / droite : voiture
 #   haut / bas      : couleur (accélérer / freiner)
-#   frein à main    : prêt / pas prêt
+#   clavier : frein à main prêt / pas prêt
+#   manette : A prêt / pas prêt, X rejoindre / quitter
 # La logique (couleurs uniques, IA, départ) reste dans CarSelection.
 # ============================================================
 
@@ -177,7 +178,12 @@ func refresh(
 		_status.text = "PRÊT !"
 		_status.add_theme_color_override("font_color", READY_COLOR)
 	else:
-		_status.text = "%s = prêt" % _key_name("handbrake")
+		var ready_button := (
+			"A"
+			if device_type == "gamepad"
+			else _key_name("handbrake")
+		)
+		_status.text = "%s = prêt" % ready_button
 		_status.remove_theme_color_override("font_color")
 
 
@@ -199,13 +205,28 @@ func _process(_delta: float) -> void:
 		return
 
 	var input := InputManager.get_player_input(device_type, device_id)
+	var keyboard_player := device_type == "keyboard"
+	var gamepad_player := device_type == "gamepad"
+	var stick_vertical := 0.0
+
+	if gamepad_player:
+		stick_vertical = Input.get_joy_axis(
+			device_id,
+			JOY_AXIS_LEFT_Y
+		)
 
 	var now := {
 		"left": input.steering < -INPUT_THRESHOLD,
 		"right": input.steering > INPUT_THRESHOLD,
-		"up": input.throttle > INPUT_THRESHOLD,
-		"down": input.brake > INPUT_THRESHOLD,
-		"ready": input.handbrake
+		"up": (
+			(keyboard_player and input.throttle > INPUT_THRESHOLD)
+			or (gamepad_player and stick_vertical < -INPUT_THRESHOLD)
+		),
+		"down": (
+			(keyboard_player and input.brake > INPUT_THRESHOLD)
+			or (gamepad_player and stick_vertical > INPUT_THRESHOLD)
+		),
+		"ready": keyboard_player and input.handbrake
 	}
 
 	# Une action ne compte qu'au moment de l'appui.
@@ -230,6 +251,9 @@ func _pressed(now: Dictionary, action: String) -> bool:
 
 
 func _controls_hint() -> String:
+	if device_type == "gamepad":
+		return "D-pad/Stick ← → voiture · D-pad/Stick ↑ ↓ couleur · A = prêt"
+
 	return "%s %s voiture · %s %s couleur" % [
 		_key_name("left"), _key_name("right"),
 		_key_name("accelerate"), _key_name("brake")

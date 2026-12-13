@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://blt3kj7q32jp4" path="res://level/sprite/tilemap/pneu_sac.tscn" id="3_ju2or"]
 [ext_resource type="Script" uid="uid://jyuy34812vjy" path="res://level/script/RaceSection.gd" id="3_n6ltc"]
 [ext_resource type="Script" uid="uid://bccf5ygro7jqh" path="res://level/script/PitStop.gd" id="4_ju2or"]
+[ext_resource type="Curve2D" path="res://level/track/lines/Track05_racing_line.tres" id="7_ju2or"]
 [ext_resource type="Script" uid="uid://bu8b5jqrgamk7" path="res://level/script/PitLane.gd" id="pitlane_script"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_qac7o"]
@@ -74,6 +75,12 @@ size = Vector2(408, 466)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pitlane"]
 size = Vector2(668, 3162)
+
+[sub_resource type="Curve2D" id="Curve2D_wmbff"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1278, -2943, 0, 0, 0, 0, -1163, -2826, 0, 0, 0, 0, -970, -2700, 0, 0, 0, 0, -770, -2549, 0, 0, 0, 0, -616, -2424, 0, 0, 0, 0, -448, -2224, 0, 0, 0, 0, -276, -1950, 0, 0, 0, 0, -140, -1723, 0, 0, 0, 0, -68, -1576, 0, 0, 0, 0, -6, -1432, 0, 0, 0, 0, 25, -1327, 0, 0, 0, 0, 42, -1233, 0, 0, 0, 0, 59, -1128, 0, 0, 0, 0, 76, -1021, 0, 0, 0, 0, 81, -890, 0, 0, 0, 0, 89, 1160, 0, 0, 0, 0, 95, 1261, 0, 0, 0, 0, 108, 1376, 0, 0, 0, 0, 117, 1479, 0, 0, 0, 0, 140, 1564, 0, 0, 0, 0, 177, 1679, 0, 0, 0, 0, 225, 1801, 0, 0, 0, 0, 267, 1886, 0, 0, 0, 0, 328, 1994, 0, 0, 0, 0, 425, 2161, 0, 0, 0, 0, 503, 2287, 0, 0, 0, 0, 588, 2425, 0, 0, 0, 0, 657, 2524, 0, 0, 0, 0, 703, 2599, 0, 0, 0, 0, 735, 2677, 0, 0, 0, 0, 756, 2758, 0, 0, 0, 0, 769, 2838, 0, 0, 0, 0, 770, 2917)
+}
+point_count = 33
 
 [node name="BrissacReverse" type="Node2D" unique_id=1381157225]
 
@@ -314,3 +321,7 @@ position = Vector2(0, -286)
 shape = SubResource("RectangleShape2D_pitlane")
 
 [node name="RacingLine" type="Path2D" parent="." unique_id=2070483268]
+curve = ExtResource("7_ju2or")
+
+[node name="PitStopLine" type="Path2D" parent="." unique_id=1995301477]
+curve = SubResource("Curve2D_wmbff")

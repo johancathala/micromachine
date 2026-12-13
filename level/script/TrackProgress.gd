@@ -774,6 +774,7 @@ const PIT_ROUTE_END_MARGIN := 60.0
 ## la voiture y est alignée dans la voie, bien dans la zone.
 const PIT_STOP_ALIGNED := 6
 const PIT_STOP_INSET := 30.0
+const PIT_LINE_ENDPOINT_TOLERANCE := 250.0
 ## Un chemin A* « direct » ne dépasse pas cette longueur relative.
 const PIT_DIRECT_RATIO := 1.25
 ## Points de la trajectoire repris avant et après le trajet du stand.
@@ -784,12 +785,27 @@ const PIT_ROUTE_JOIN_POINTS := 8
 ## (boucle fermée, points espacés de `spacing`) :
 ##   quitte la ligne avant l'entrée des stands, traverse la zone d'arrêt
 ##   (nœud PitStop) dans le sens de la course, puis rejoint la ligne.
-## Résultat : {points, entry_index, exit_index, stop_index}, vide si le
-## circuit n'a pas de stand ou si le trajet est introuvable.
+## Le chemin manuel « PitStopLine » est prioritaire s'il existe.
+## Résultat : {points, entry_index, exit_index, stop_index, speed_limits,
+## source}, vide si le circuit n'a pas de stand ou si le trajet est introuvable.
 func build_pit_route(track: Node, line: PackedVector2Array, spacing: float = 32.0) -> Dictionary:
 	var pit := track.get_node_or_null("PitStop") as Node2D
 
-	if pit == null or grid == null or line.size() < 8:
+	if pit == null or line.size() < 8:
+		return {}
+
+	var authored_line := track.get_node_or_null("PitStopLine") as Path2D
+
+	if authored_line != null:
+		return _build_authored_pit_route(
+			track,
+			pit,
+			authored_line,
+			line,
+			spacing
+		)
+
+	if grid == null:
 		return {}
 
 	var shapes := _pit_shapes(pit)
@@ -916,7 +932,103 @@ func build_pit_route(track: Node, line: PackedVector2Array, spacing: float = 32.
 		"entry_index": entry_index,
 		"exit_index": exit_index,
 		"stop_index": stop_index,
-		"speed_limits": speed_limits
+		"speed_limits": speed_limits,
+		"source": "calculé"
+	}
+
+
+func _build_authored_pit_route(
+	track: Node,
+	pit: Node2D,
+	path: Path2D,
+	line: PackedVector2Array,
+	spacing: float
+) -> Dictionary:
+	if path.curve == null or path.curve.point_count < 2:
+		push_warning("TrackProgress : PitStopLine est vide.")
+		return {}
+
+	var shapes := _pit_shapes(pit)
+
+	if shapes.is_empty():
+		return {}
+
+	var world_points := PackedVector2Array()
+
+	for point in path.curve.get_baked_points():
+		world_points.append(path.to_global(point))
+
+	var points := resample_open(world_points, spacing)
+
+	if points.size() < 2:
+		push_warning("TrackProgress : PitStopLine ne contient pas de trajet exploitable.")
+		return {}
+
+	var entry_index := 0
+	var exit_index := 0
+	var entry_distance := INF
+	var exit_distance := INF
+
+	for i in range(line.size()):
+		var distance_to_entry := line[i].distance_to(points[0])
+		var distance_to_exit := line[i].distance_to(points[points.size() - 1])
+
+		if distance_to_entry < entry_distance:
+			entry_distance = distance_to_entry
+			entry_index = i
+
+		if distance_to_exit < exit_distance:
+			exit_distance = distance_to_exit
+			exit_index = i
+
+	if (
+		entry_distance > PIT_LINE_ENDPOINT_TOLERANCE
+		or exit_distance > PIT_LINE_ENDPOINT_TOLERANCE
+	):
+		push_warning("TrackProgress : les extrémités de PitStopLine doivent rejoindre RacingLine.")
+		return {}
+
+	var forward_distance := posmod(exit_index - entry_index, line.size())
+
+	if forward_distance == 0 or forward_distance >= line.size() / 2:
+		push_warning("TrackProgress : PitStopLine doit suivre le sens de RacingLine.")
+		return {}
+
+	var stop_index := -1
+	var inside_run := 0
+
+	for i in range(points.size()):
+		if _inside_pit_zone(shapes, points[i]):
+			inside_run += 1
+
+			if inside_run > PIT_STOP_ALIGNED:
+				stop_index = i
+				break
+		else:
+			inside_run = 0
+
+	if stop_index < 0:
+		push_warning("TrackProgress : PitStopLine ne traverse pas de zone d'arrêt.")
+		return {}
+
+	var speed_limits := PackedFloat32Array()
+	speed_limits.resize(points.size())
+	var pit_lane := track.get_node_or_null("PitLane") as PitLane
+
+	for i in range(points.size()):
+		speed_limits[i] = (
+			pit_lane.speed_limit
+			if pit_lane != null and pit_lane.contains_point(points[i])
+			else 0.0
+		)
+
+	return {
+		"points": points,
+		"entry_index": entry_index,
+		"exit_index": exit_index,
+		"stop_index": stop_index,
+		"speed_limits": speed_limits,
+		"source": "PitStopLine"
 	}
 
 

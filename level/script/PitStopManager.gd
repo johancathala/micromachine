@@ -13,8 +13,9 @@ class_name PitStopManager
 #   plus difficile à conduire.
 # - Une voiture arrêtée dans la zone de stand (nœud PitStop du
 #   circuit) déclenche un QTE de 8 directions (haut / bas / gauche /
-#   droite), jouées avec les commandes de conduite du joueur
-#   (haut = accélérer, bas = freiner). Une erreur fait recommencer
+#   droite), jouées avec les commandes de conduite du joueur. Les
+#   manettes utilisent le stick gauche ou la croix directionnelle,
+#   indépendamment de leurs bindings. Une erreur fait recommencer
 #   la séquence depuis le début. Réussi : pneus neufs.
 # ============================================================
 
@@ -215,8 +216,7 @@ func _finish_pit(state: RaceParticipantState) -> void:
 	pit_finished.emit(state)
 
 
-## Direction enfoncée par le joueur (-1 si aucune), avec ses
-## commandes de conduite : accélérer = haut, freiner = bas.
+## Direction enfoncée par le joueur (-1 si aucune).
 ## IA : son pilote joue la flèche attendue (`qte` en cours).
 func _read_direction(state: RaceParticipantState, qte: Dictionary) -> int:
 	if state.is_ai:
@@ -228,6 +228,9 @@ func _read_direction(state: RaceParticipantState, qte: Dictionary) -> int:
 			int(sequence[int(qte["index"])]),
 			get_physics_process_delta_time()
 		)
+
+	if state.car.input_device_type == "gamepad":
+		return _read_gamepad_direction(state.car.input_device_id)
 
 	var input := InputManager.get_player_input(
 		state.car.input_device_type,
@@ -245,5 +248,30 @@ func _read_direction(state: RaceParticipantState, qte: Dictionary) -> int:
 
 	if input.steering > INPUT_THRESHOLD:
 		return Direction.RIGHT
+
+	return -1
+
+
+func _read_gamepad_direction(device_id: int) -> int:
+	if device_id < 0:
+		return -1
+
+	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_DPAD_UP):
+		return Direction.UP
+	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_DPAD_DOWN):
+		return Direction.DOWN
+	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_DPAD_LEFT):
+		return Direction.LEFT
+	if Input.is_joy_button_pressed(device_id, JOY_BUTTON_DPAD_RIGHT):
+		return Direction.RIGHT
+
+	var horizontal := Input.get_joy_axis(device_id, JOY_AXIS_LEFT_X)
+	var vertical := Input.get_joy_axis(device_id, JOY_AXIS_LEFT_Y)
+
+	if absf(vertical) > INPUT_THRESHOLD and absf(vertical) >= absf(horizontal):
+		return Direction.UP if vertical < 0.0 else Direction.DOWN
+
+	if absf(horizontal) > INPUT_THRESHOLD:
+		return Direction.LEFT if horizontal < 0.0 else Direction.RIGHT
 
 	return -1

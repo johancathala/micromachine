@@ -115,6 +115,9 @@ func _ready() -> void:
 	_connect_signals()
 	_refresh_ui()
 
+	if race_config.is_career():
+		focus_manager.set_focus.call_deferred(start_button)
+
 
 # ================================================================
 # Réglages

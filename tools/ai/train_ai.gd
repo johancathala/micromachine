@@ -71,6 +71,15 @@ func _initialize() -> void:
 	track_root.name = "Track"
 	world.add_child(track_root)
 	track_root.add_child(track)
+	# Le banc d'essai mesure la distance et n'a pas de RaceController.
+	for section_node in track.find_children("*", "Area2D", true, false):
+		var section_script := section_node.get_script() as Script
+
+		if (
+			section_script != null
+			and section_script.resource_path == "res://level/script/RaceSection.gd"
+		):
+			(section_node as Area2D).monitoring = false
 
 	var cars_root := Node2D.new()
 	cars_root.name = "Cars"
@@ -92,6 +101,20 @@ func _initialize() -> void:
 		printerr("Pas de trajectoire pour " + track_path)
 		quit(1)
 		return
+
+	if track.get_node_or_null("PitStopLine") != null:
+		var pit_route: Dictionary = progress.build_pit_route(track, line.points)
+
+		if pit_route.is_empty() or String(pit_route.get("source", "")) != "PitStopLine":
+			printerr("PitStopLine inutilisable sur " + track_path)
+			quit(1)
+			return
+
+		var pit_points: PackedVector2Array = pit_route["points"]
+		print("Trajet au stand : %d points, arrêt au point %d" % [
+			pit_points.size(),
+			int(pit_route["stop_index"])
+		])
 
 	print("Trajectoire : %s (%d points, %d px)" % [line.source, line.points.size(), line.length])
 	print("Styles : %s | tours : %d | difficulté : %d" % [", ".join(PackedStringArray(styles)), laps, difficulty])

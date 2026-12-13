@@ -7,10 +7,8 @@ var cars: Array[CarDefinition] = []
 var colors: Array = []
 
 @onready var back_button: Button = $MarginContainer/VBoxContainer/Footer/BackButton
-
-@onready var start_button: Button = $MarginContainer/VBoxContainer/Footer/StartButton
-
 @onready var help_label: Label = $MarginContainer/VBoxContainer/Footer/HelpLabel
+@onready var focus_manager: MenuFocusManager = $MenuFocusManager
 
 const STATS := [
 	{"name": "Vitesse", "color": Color("#4fc3f7")},
@@ -53,9 +51,7 @@ func _ready() -> void:
 	colors = ColorCatalog.get_colors()
 
 	_setup_stat_maxima()
-	start_button.text = "IA ›" if race_config.allows_ai() and not race_config.is_career() else "CIRCUIT ›"
 
-	start_button.pressed.connect(_on_start_pressed)
 	back_button.pressed.connect(_on_back_pressed)
 
 	if not InputManager.gamepad_disconnected.is_connected(_on_lobby_gamepad_disconnected):
@@ -68,6 +64,7 @@ func _ready() -> void:
 	# Les touches des joueurs (flèches comprises) ne doivent pas
 	# déplacer le focus des menus.
 	get_viewport().gui_release_focus()
+	
 
 
 func _exit_tree() -> void:
@@ -112,7 +109,7 @@ func _rebuild_pickers() -> void:
 	if prompt == null:
 		prompt = Label.new()
 		prompt.name = "JoinPrompt"
-		prompt.text = "Appuyez sur E (clavier) ou B (manette) pour rejoindre"
+		prompt.text = "Appuyez sur E (clavier) ou X (manette) pour rejoindre"
 		prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		prompt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -175,11 +172,71 @@ func _store_player_choice(index: int) -> void:
 
 
 # ------------------------------------------------------------
-# Rejoindre / quitter (E : clavier, B : manette)
+# Rejoindre / quitter (E : clavier, X : manette)
 # ------------------------------------------------------------
 
 const KEYBOARD_JOIN_KEY := KEY_E
-const GAMEPAD_JOIN_BUTTON := JOY_BUTTON_B
+const GAMEPAD_JOIN_BUTTON := JOY_BUTTON_X
+const GAMEPAD_CONFIRM_BUTTON := JOY_BUTTON_A
+const GAMEPAD_BACK_BUTTON := JOY_BUTTON_B
+const GAMEPAD_DPAD_BUTTONS := [
+	JOY_BUTTON_DPAD_LEFT,
+	JOY_BUTTON_DPAD_RIGHT,
+	JOY_BUTTON_DPAD_UP,
+	JOY_BUTTON_DPAD_DOWN
+]
+const GAMEPAD_MENU_BUTTONS := [
+	GAMEPAD_JOIN_BUTTON,
+	GAMEPAD_CONFIRM_BUTTON,
+	GAMEPAD_BACK_BUTTON
+]
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadMotion:
+		var motion_event := event as InputEventJoypadMotion
+
+		if motion_event.axis in [
+			JOY_AXIS_LEFT_X,
+			JOY_AXIS_LEFT_Y,
+			JOY_AXIS_RIGHT_X,
+			JOY_AXIS_RIGHT_Y
+		]:
+			get_viewport().set_input_as_handled()
+
+		return
+
+	if not event is InputEventJoypadButton:
+		return
+
+	var button_event := event as InputEventJoypadButton
+
+	if button_event.button_index in GAMEPAD_DPAD_BUTTONS:
+		if button_event.pressed:
+			_handle_gamepad_direction(
+				button_event.device,
+				button_event.button_index
+			)
+
+		get_viewport().set_input_as_handled()
+		return
+
+	if button_event.button_index not in GAMEPAD_MENU_BUTTONS:
+		return
+
+	if button_event.pressed:
+		match button_event.button_index:
+			GAMEPAD_JOIN_BUTTON:
+				_toggle_gamepad_player(button_event.device)
+			GAMEPAD_CONFIRM_BUTTON:
+				var picker := _gamepad_picker(button_event.device)
+
+				if picker != null and not _nickname_is_focused():
+					_on_picker_ready_toggled(picker)
+			GAMEPAD_BACK_BUTTON:
+				_on_back_pressed()
+
+	get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -190,9 +247,53 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.physical_keycode == KEYBOARD_JOIN_KEY:
 			_join("keyboard", -1)
 
-	elif event is InputEventJoypadButton and event.pressed:
-		if event.button_index == GAMEPAD_JOIN_BUTTON and not race_config.has_gamepad_player(event.device):
-			_join("gamepad", event.device)
+
+func _nickname_is_focused() -> bool:
+	return get_viewport().gui_get_focus_owner() is LineEdit
+
+
+func _gamepad_picker(device_id: int) -> PlayerCarPicker:
+	for picker in _pickers:
+		if picker.device_type == "gamepad" and picker.device_id == device_id:
+			return picker
+
+	return null
+
+
+func _handle_gamepad_direction(device_id: int, button_index: int) -> void:
+	if _nickname_is_focused():
+		return
+
+	var picker := _gamepad_picker(device_id)
+
+	if picker == null or picker.is_ready:
+		return
+
+	match button_index:
+		JOY_BUTTON_DPAD_LEFT:
+			_on_picker_car_step(picker, -1)
+		JOY_BUTTON_DPAD_RIGHT:
+			_on_picker_car_step(picker, 1)
+		JOY_BUTTON_DPAD_UP:
+			_on_picker_color_step(picker, -1)
+		JOY_BUTTON_DPAD_DOWN:
+			_on_picker_color_step(picker, 1)
+
+
+func _toggle_gamepad_player(device_id: int) -> void:
+	if not race_config.has_gamepad_player(device_id):
+		_join("gamepad", device_id)
+		return
+
+	for player in race_config.players:
+		if (
+			String(player.get("device_type", "")) == "gamepad"
+			and int(player.get("device_id", -1)) == device_id
+		):
+			race_config.remove_player(int(player.get("player_id", -1)))
+			race_config.build_participants()
+			_rebuild_pickers()
+			return
 
 
 func _max_players() -> int:
@@ -294,8 +395,7 @@ func _refresh_pickers() -> void:
 
 		picker.refresh(car, color_data, ratios, locked)
 		_store_player_choice(picker.participant_index)
-
-	_refresh_start_button()
+		
 	_refresh_lobby_help()
 
 
@@ -532,10 +632,6 @@ func _setup_stat_maxima() -> void:
 			_stat_max[i] = maxf(_stat_max[i], values[i])
 
 
-func _refresh_start_button() -> void:
-	start_button.disabled = not _can_start()
-
-
 ## Prêt à partir : nombre de joueurs conforme au mode, tous prêts.
 func _can_start() -> bool:
 	# Le circuit est choisi plus tard : seuls les joueurs comptent ici.
@@ -552,11 +648,11 @@ func _can_start() -> bool:
 
 func _refresh_lobby_help() -> void:
 	var count := race_config.players.size()
-	var text := "E : rejoindre au clavier · B : à la manette"
+	var text := "E : rejoindre (clavier) · X : rejoindre/quitter (manette) · B : retour"
 
 	for picker in _pickers:
 		if not _picker_car_selectable(picker):
-			help_label.text = "Voiture verrouillée : ◀ ▶ pour choisir une voiture débloquée"
+			help_label.text = "Voiture verrouillée : gauche/droite pour choisir une voiture débloquée"
 			return
 
 	if race_config.is_time_trial():
@@ -564,7 +660,7 @@ func _refresh_lobby_help() -> void:
 	elif race_config.is_elimination() and count == 1:
 		text += " — élimination : ajoutez des IA à l'écran suivant"
 	elif count > 0:
-		text += " — tout le monde « prêt » pour continuer"
+		text += " — A à la manette ou la commande « prêt » pour continuer"
 
 	help_label.text = text
 

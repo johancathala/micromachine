@@ -43,9 +43,7 @@ func focus_initial() -> void:
 		focus_first_available()
 		return
 
-	var control := menu_root.get_node_or_null(
-		initial_focus_path
-	) as Control
+	var control := get_node_or_null(initial_focus_path) as Control
 
 	if _is_focusable(control):
 		set_focus(control)

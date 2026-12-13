@@ -367,7 +367,12 @@ func _get_pit_route() -> Dictionary:
 
 	if race_config.uses_tire_wear() and _ensure_racing_line():
 		_pit_route = track_progress.build_pit_route(race_world.current_track, racing_line.points)
-		print("IA : passage au stand %s" % ("calculé" if not _pit_route.is_empty() else "introuvable"))
+		var route_source := (
+			String(_pit_route.get("source", "calculé"))
+			if not _pit_route.is_empty()
+			else "introuvable"
+		)
+		print("IA : passage au stand %s" % route_source)
 
 	return _pit_route
 
