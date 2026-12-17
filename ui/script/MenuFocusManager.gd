@@ -34,6 +34,51 @@ func _ready() -> void:
 	focus_initial.call_deferred()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if menu_root == null or not _is_menu_back_event(event):
+		return
+
+	if (
+		menu_root.has_method("is_waiting_for_binding")
+		and bool(menu_root.call("is_waiting_for_binding"))
+	):
+		return
+
+	var back_button := _find_back_button()
+
+	if back_button == null and menu_root.name == "MainMenu":
+		return
+
+	get_viewport().set_input_as_handled()
+
+	if back_button != null:
+		back_button.pressed.emit()
+	else:
+		NavigationManager.go_back_menu()
+
+
+func _is_menu_back_event(event: InputEvent) -> bool:
+	if event is InputEventKey:
+		var key_event := event as InputEventKey
+		return key_event.pressed and not key_event.echo and key_event.keycode == KEY_ESCAPE
+
+	if event is InputEventJoypadButton:
+		var button_event := event as InputEventJoypadButton
+		return button_event.pressed and button_event.button_index == JOY_BUTTON_B
+
+	return false
+
+
+func _find_back_button() -> Button:
+	for button_name in ["BackButton", "TrackSelectionButton", "MainMenuButton"]:
+		var button := menu_root.find_child(button_name, true, false) as Button
+
+		if _is_focusable(button):
+			return button
+
+	return null
+
+
 # ============================================================
 # FOCUS INITIAL
 # ============================================================

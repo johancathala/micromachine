@@ -259,6 +259,7 @@ var _last_progress_index := -1
 # Apprentissage des virages (AILearning) : facteur de vitesse par
 # point de la trajectoire, pour ce circuit et cette voiture.
 var learning_key := ""
+var learning_enabled := true
 # Circuit couru (chemin de la scène) : réglages propres au circuit.
 var track_path := ""
 var _safe_profile := PackedFloat32Array()
@@ -391,7 +392,8 @@ func _roll_lap_variation() -> void:
 		var k := i / step
 		_style_corner[i] = lerpf(knots[k], knots[k + 1], float(i % step) / step)
 
-	_pace_mul = float(style["pace"]) * (1.0 + noise * 0.3 * _rng.randf_range(-1.0, 1.0))
+	var learned_pace := AILearning.pace_factor(learning_key) if not learning_key.is_empty() else 1.0
+	_pace_mul = float(style["pace"]) * learned_pace * (1.0 + noise * 0.3 * _rng.randf_range(-1.0, 1.0))
 	_brake_mul = float(style["braking"]) * (1.0 + noise * _rng.randf_range(-1.0, 1.0))
 	var push := float(style["finish_push"])
 
@@ -441,6 +443,10 @@ func setup_pit(route: Dictionary) -> void:
 	pit_stop_index = int(route["stop_index"])
 	pit_speed_limits = route.get("speed_limits", PackedFloat32Array())
 	strategy = AIPitStrategy.new(self)
+
+
+func is_on_pit_route() -> bool:
+	return _on_pit_route
 
 
 # ------------------------------------------------------------
@@ -657,7 +663,7 @@ func on_crash() -> void:
 		_mistake.clear()
 		return
 
-	if learning_key.is_empty() or _on_pit_route:
+	if not learning_enabled or learning_key.is_empty() or _on_pit_route:
 		return
 
 	var index := _line_loss_index if _line_loss_age < LINE_LOSS_MEMORY else _last_on_line_index

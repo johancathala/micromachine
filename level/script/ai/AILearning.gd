@@ -29,12 +29,15 @@ const WINDOW_AFTER := 4
 # Réduction de vitesse par choc, et plancher.
 const CRASH_FACTOR := 0.88
 const MIN_FACTOR := 0.35
+const MIN_PACE_FACTOR := 0.75
+const MAX_PACE_FACTOR := 1.25
 
 # Fichier où retenir ce qui est appris ("" : rien n'est enregistré).
 static var save_path := USER_PATH
 
 # clé "circuit|voiture" -> Array de [x, y, facteur].
 static var _data: Dictionary = {}
+static var _pace_factors: Dictionary = {}
 static var _loaded := false
 # Compteur de modifications par clé (les IA rafraîchissent leur profil).
 static var _versions: Dictionary = {}
@@ -71,6 +74,12 @@ static func _merge_file(path: String) -> void:
 		return
 
 	for key: String in parsed:
+		if key == "_pace_factors":
+			if parsed[key] is Dictionary:
+				for pace_key: String in parsed[key]:
+					_pace_factors[pace_key] = float(parsed[key][pace_key])
+			continue
+
 		var points: Array = _data.get(key, [])
 		points.append_array(parsed[key])
 		_data[key] = points
@@ -94,6 +103,16 @@ static func factors(key: String, line: RacingLine) -> PackedFloat32Array:
 
 static func version(key: String) -> int:
 	return int(_versions.get(key, 0))
+
+
+static func pace_factor(key: String) -> float:
+	_ensure_loaded()
+	return float(_pace_factors.get(key, 1.0))
+
+
+static func set_pace_factor(key: String, factor: float) -> void:
+	_ensure_loaded()
+	_pace_factors[key] = clampf(factor, MIN_PACE_FACTOR, MAX_PACE_FACTOR)
 
 
 ## Choc en `index` : ralentir la portion qui précède.
@@ -125,7 +144,10 @@ static func _save() -> void:
 		push_warning("AILearning : impossible d'écrire " + save_path)
 		return
 
-	file.store_string(JSON.stringify(_data, "\t"))
+	var output := _data.duplicate(true)
+	if not _pace_factors.is_empty():
+		output["_pace_factors"] = _pace_factors
+	file.store_string(JSON.stringify(output, "\t"))
 	file.close()
 
 
@@ -133,6 +155,7 @@ static func _save() -> void:
 ## save_path s'il existe.
 static func reset(use_seed: bool) -> void:
 	_data.clear()
+	_pace_factors.clear()
 	_versions.clear()
 	_loaded = true
 

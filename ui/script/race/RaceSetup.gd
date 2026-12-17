@@ -43,7 +43,7 @@ var track_catalog: Array
 @onready var ghost_row: HBoxContainer = get_node(SETTINGS_PATH + "GhostRow")
 @onready var ghost_selector: OptionButton = get_node(SETTINGS_PATH + "GhostRow/GhostMode")
 @onready var championship_panel: PanelContainer = get_node(SETTINGS_PATH + "ChampionshipPanel")
-@onready var championship_add_button: Button = get_node(SETTINGS_PATH + "ChampionshipPanel/ChampionshipMargin/ChampionshipVBox/AddTrackButton")
+@onready var championship_add_button: Button = get_node(SETTINGS_PATH + "AddTrackButton")
 @onready var championship_tracks_list: VBoxContainer = get_node(SETTINGS_PATH + "ChampionshipPanel/ChampionshipMargin/ChampionshipVBox/TrackListScroll/TrackList")
 @onready var preview_image: TextureRect = get_node(SETTINGS_PATH + "TrackPreview/PreviewVBox/PreviewImage")
 @onready var preview_label: Label = get_node(SETTINGS_PATH + "TrackPreview/PreviewVBox/PreviewLabel")
@@ -137,8 +137,8 @@ func _setup_tracks() -> void:
 	if not LAP_COUNTS.has(race_config.lap_count):
 		race_config.lap_count = DEFAULT_LAP_COUNT
 
-	# Circuit en cours, sinon le premier.
-	if (
+	# Les courses classiques hors carrière attendent un choix explicite.
+	if not (race_config.is_classic() and not race_config.is_career()) and (
 		race_config.track.is_empty()
 		or track_selector.get_item_index(int(race_config.track.get("id", -1))) < 0
 		or (
@@ -176,13 +176,17 @@ func _setup_tracks() -> void:
 					break
 
 		if valid_tracks.is_empty():
-			var initial_track := race_config.track.duplicate(true)
-			initial_track["lap_count"] = race_config.lap_count
-			valid_tracks.append(initial_track)
+			if race_config.is_classic() and not race_config.is_career():
+				race_config.track.clear()
+			else:
+				var initial_track := race_config.track.duplicate(true)
+				initial_track["lap_count"] = race_config.lap_count
+				valid_tracks.append(initial_track)
 
 		race_config.championship_tracks = valid_tracks
-		race_config.track = valid_tracks[0].duplicate(true)
-		race_config.lap_count = int(valid_tracks[0]["lap_count"])
+		if not valid_tracks.is_empty():
+			race_config.track = valid_tracks[0].duplicate(true)
+			race_config.lap_count = int(valid_tracks[0]["lap_count"])
 
 		_sync_championship_mode()
 	else:
@@ -190,7 +194,13 @@ func _setup_tracks() -> void:
 		race_config.mode = GameManager.GameMode.SINGLE_RACE
 
 	selected_track = race_config.track.duplicate(true)
-	track_selector.select(track_selector.get_item_index(int(selected_track.id)))
+	if selected_track.is_empty() and race_config.is_classic() and not race_config.is_career():
+		for track: Dictionary in track_catalog:
+			if SaveManager.is_track_unlocked(int(track.get("id", -1)), race_config.career_id):
+				selected_track = track.duplicate(true)
+				break
+
+	track_selector.select(track_selector.get_item_index(int(selected_track.get("id", -1))))
 	track_selector.disabled = race_config.is_career()
 
 
@@ -251,6 +261,7 @@ func _apply_game_type_ui() -> void:
 
 	target_score_row.visible = race_config.is_elimination()
 	championship_panel.visible = race_config.allows_ai() and not race_config.is_career()
+	championship_add_button.visible = championship_panel.visible
 	lap_selector.get_parent().visible = not classic
 	# Écran splitté : course classique à plusieurs joueurs.
 	screen_mode_row.visible = classic and race_config.get_human_player_count() >= 2
@@ -324,6 +335,7 @@ func _refresh_ui() -> void:
 	_refresh_championship_schedule()
 	_refresh_ghost_pilots()
 	_refresh_summary()
+	championship_add_button.disabled = selected_track.is_empty()
 	start_button.disabled = not race_config.is_valid()
 	_set_focus_navigation()
 
@@ -331,11 +343,8 @@ func _refresh_ui() -> void:
 ## Aperçu du circuit choisi (vue d'ensemble avec le parcours).
 func _refresh_track_preview() -> void:
 	var texture := TrackCatalog.get_preview(int(selected_track.get("id", -1)))
-
-	if texture != null:
-		preview_image.texture = texture
-
-	preview_label.text = String(selected_track.get("name", ""))
+	preview_image.texture = texture
+	preview_label.text = String(selected_track.get("name", "Sélectionnez un circuit"))
 	_refresh_podium()
 
 

@@ -123,8 +123,8 @@ const POSITION_UPDATE_INTERVAL := 0.2
 # dans la course (progression le long du circuit, record jamais
 # amélioré de AI_STUCK_MIN_PROGRESS section) pendant AI_STUCK_TIME s
 # explose et réapparaît à son dernier point de passage. Les
-# allers-retours sur place ne comptent donc pas. Sauf arrêt au stand,
-# fantôme, course finie, et élimination (une explosion y vaut
+# allers-retours sur place ne comptent donc pas. Sauf trajet ou arrêt au
+# stand, fantôme, course finie, et élimination (une explosion y vaut
 # élimination).
 const AI_STUCK_TIME := 3.0
 const AI_STUCK_MIN_PROGRESS := 0.05
@@ -149,6 +149,7 @@ func _check_stuck_ai(delta: float) -> void:
 			or car._respawning
 			or not car.car_can_move
 			or (pit_stops != null and pit_stops.is_in_pit(state))
+			or (car.ai_driver != null and car.ai_driver.is_on_pit_route())
 		):
 			_ai_anchors.erase(state.participant_id)
 			continue
@@ -799,6 +800,9 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event.is_echo():
+		return
+
+	if race_is_paused and is_instance_valid(controls_instance):
 		return
 
 	if not can_pause or race_state == RaceState.FINISHED:

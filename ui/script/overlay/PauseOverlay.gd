@@ -36,6 +36,20 @@ func _ready() -> void:
 
 	hide()
 
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventJoypadButton:
+		return
+
+	var button_event := event as InputEventJoypadButton
+
+	if not button_event.pressed or button_event.button_index != JOY_BUTTON_B:
+		return
+
+	get_viewport().set_input_as_handled()
+	_on_resume_pressed()
+
+
 func get_focus() -> void:
 	resume_button.grab_focus()
 
