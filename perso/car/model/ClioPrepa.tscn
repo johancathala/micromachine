@@ -108,36 +108,36 @@ animations = [{
 
 [node name="CarModel" unique_id=1257048408 instance=ExtResource("1_q0ndn")]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Body" parent_id_path=PackedInt32Array(1345352734) index="0" unique_id=1567256566]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1" unique_id=1567256566]
 position = Vector2(-28, 0)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_rx3l1")
 animation = &"down"
 autoplay = "down"
 
-[node name="SkidSound" type="AudioStreamPlayer2D" parent="." index="1" unique_id=915678056]
+[node name="SkidSound" type="AudioStreamPlayer2D" parent="." index="2" unique_id=915678056]
 stream = ExtResource("4_kb8jg")
 max_distance = 4096.0
 
-[node name="EngineIdleSound" type="AudioStreamPlayer2D" parent="." index="2" unique_id=1936281237]
+[node name="EngineIdleSound" type="AudioStreamPlayer2D" parent="." index="3" unique_id=1936281237]
 stream = ExtResource("5_kjej3")
 volume_db = -20.0
 max_distance = 1600.0
 parameters/looping = true
 
-[node name="EngineRunningSound" type="AudioStreamPlayer2D" parent="." index="3" unique_id=279337395]
+[node name="EngineRunningSound" type="AudioStreamPlayer2D" parent="." index="4" unique_id=279337395]
 stream = ExtResource("6_q0l1f")
 volume_db = 10.0
 max_distance = 4096.0
 parameters/looping = false
 
-[node name="EngineRupeurSound" type="AudioStreamPlayer2D" parent="." index="4" unique_id=1468807646]
+[node name="EngineRupeurSound" type="AudioStreamPlayer2D" parent="." index="5" unique_id=1468807646]
 stream = ExtResource("7_si5et")
 volume_db = -5.0
 pitch_scale = 1.2
 max_distance = 4096.0
 
-[node name="CollisionSound" type="AudioStreamPlayer2D" parent="." index="5" unique_id=797453734]
+[node name="CollisionSound" type="AudioStreamPlayer2D" parent="." index="6" unique_id=797453734]
 stream = ExtResource("8_sa6yn")
 volume_db = -5.0
 pitch_scale = 0.9

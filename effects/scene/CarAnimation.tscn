@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ddr7vul4d8e38"]
 
 [ext_resource type="Script" uid="uid://bttglf03ron6h" path="res://effects/script/CarAnimation.gd" id="1_uq2qq"]
+[ext_resource type="AudioStream" uid="uid://cqsa1ysg0g1gs" path="res://effects/sound/explode/Massive_explosion_sound,_echoing_shockwave.mp3" id="2_58nla"]
 [ext_resource type="Texture2D" uid="uid://bm7cd5n143mnq" path="res://effects/sprite/Circle_explosion/Circle_explosion1.png" id="2_tuqix"]
 [ext_resource type="Texture2D" uid="uid://dpttsep68jtv1" path="res://effects/sprite/Circle_explosion/Circle_explosion2.png" id="3_ejv36"]
 [ext_resource type="AudioStream" uid="uid://cduijjsk140j" path="res://effects/sound/plouf/heavy-large-object-falls-into.mp3" id="3_xrhp2"]
@@ -129,7 +130,7 @@ animations = [{
 
 [node name="CarAnimation" type="Node2D" unique_id=2041990868]
 script = ExtResource("1_uq2qq")
-audio_explosion = ExtResource("12_xrhp2")
+audio_explosion = ExtResource("2_58nla")
 audio_sink = ExtResource("3_xrhp2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=915527999]

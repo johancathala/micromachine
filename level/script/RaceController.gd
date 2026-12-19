@@ -1923,7 +1923,9 @@ func _finish_race() -> void:
 	
 	for state in participants:
 
-		if state.car != null:
+		# Ceux qui ont déjà fini ont explosé à leur passage : pas de
+		# seconde explosion sur la ligne d'arrivée.
+		if state.car != null and not state.finished:
 			state.car.explosion()
 
 	# On fige le classement final.

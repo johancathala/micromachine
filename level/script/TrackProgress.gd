@@ -393,6 +393,11 @@ func build_grid(track: Node) -> AStarGrid2D:
 	var markers: Dictionary = {}
 
 	for layer in layers:
+		# Calque sans collision (toits, cimes...) : ses tuiles ne bloquent
+		# pas la voiture, la grille et le garde-fou doivent l'ignorer aussi.
+		if not layer.collision_enabled:
+			continue
+
 		if layer.tile_set.get_physics_layers_count() == 0:
 			continue
 

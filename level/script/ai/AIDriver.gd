@@ -45,17 +45,24 @@ const DEFAULT_CORNER_SLIP := 0.5
 # dérive part dans le décor), à moins de TRAFFIC_RANGE px.
 const TRAFFIC_SLIP := 0.5
 const TRAFFIC_RANGE := 220.0
-# Calibrage valable pour le circuit où il a été mesuré : ailleurs
-# (virages plus serrés...), DEFAULT_CORNER_SLIP, affiné par
-# l'apprentissage des virages.
-const CALIBRATED_TRACK := "res://level/track/Track01.tscn"
+# Glisse propre à chaque voiture, mesurée sur Brissac (Track01) et
+# valable sur les autres circuits : la formule tient compte de la
+# courbure, seul le comportement de la voiture change.
 const CAR_CORNER_SLIP := {
-	"clio": 1.3,
-	"dacia": 1.0,
-	"laguna": 0.7,
-	"police": 0.7,
-	"ferrari": 0.6,
-	"f1": 1.2
+	"saxo_bic": 1.0,
+	"clio": 1.2,
+	"poubelle": 1.0,
+	"dacia": 0.8,
+	"laguna": 1.0,
+	"clio_prepa": 1.0,
+	"pompier": 0.9,
+	"bmw": 0.9,
+	"gti": 1.0,
+	"police": 1.0,
+	"ferrari": 1.0,
+	"porche": 1.0,
+	"maclaren": 0.9,
+	"f1": 0.8
 }
 # Essais : glisse imposée à toutes les voitures (< 0 : calibrage).
 static var max_slip := -1.0
@@ -107,7 +114,7 @@ const GUARD_HALF_WIDTH := 30.0
 # Distance gardée devant l'obstacle (px).
 const GUARD_MARGIN := 70.0
 # Écart à la trajectoire (px, rad) à partir duquel la voiture « dérive ».
-const GUARD_OFF_LINE := 60.0
+const GUARD_OFF_LINE := 90.0
 const GUARD_OFF_ANGLE := 0.3
 # Obstacle « tout proche » (px) : on freine même sur la trajectoire.
 const GUARD_NEAR := 160.0
@@ -573,20 +580,38 @@ func _kinematic_speed(k: float) -> float:
 	return car.max_speed
 
 
-## Limite de dérive : v = glisse_max * adhérence(v) / courbure,
-## l'adhérence baissant avec la vitesse (résolution itérative).
+## Limite de dérive : v = glisse_max * adhérence(v) / courbure.
+## L'adhérence est affine par morceaux en vitesse : on résout
+## directement (l'itération v ← glisse * adhérence(v) / courbure
+## oscillait quand la pente est forte, et surestimait la vitesse).
 func _grip_speed(k: float) -> float:
 	if k < 0.00005:
 		return car.max_speed
 
-	var speed := car.max_speed
-
 	var slip := corner_slip()
+	var low := car.lateral_grip
+	var high := car.lateral_grip_at_high_speed
+	var start := car.high_speed_grip_start
+	var end := car.high_speed_grip_end
 
-	for _i in range(8):
-		speed = slip * _grip_at(speed) / k
+	# Adhérence constante jusqu'à la vitesse de transition.
+	var low_speed := slip * low / k
 
-	return speed
+	if low_speed <= start:
+		return low_speed
+
+	# Adhérence constante au-delà de la vitesse haute.
+	var high_speed := slip * high / k
+
+	if high_speed >= end:
+		return high_speed
+
+	# Zone intermédiaire : adhérence(v) = intercept - slope * v.
+	var span := maxf(end - start, 0.001)
+	var slope := maxf(low - high, 0.0) / span
+	var intercept := low + slope * start
+
+	return slip * intercept / maxf(k + slip * slope, 0.000001)
 
 
 ## Glisse visée en virage pour cette voiture.
@@ -596,9 +621,6 @@ func corner_slip() -> float:
 
 	if max_slip > 0.0:
 		return max_slip
-
-	if track_path != CALIBRATED_TRACK:
-		return DEFAULT_CORNER_SLIP
 
 	var car_id := car.definition.id if car.definition != null else ""
 	return float(CAR_CORNER_SLIP.get(car_id, DEFAULT_CORNER_SLIP))
@@ -1073,23 +1095,47 @@ func update(delta: float) -> void:
 
 	# Sur la ligne : sa courbure (anticipée du délai de braquage et du
 	# retard d'adhérence) + correction de l'écart latéral et de l'angle.
-	# Contrairement à la poursuite pure, ne coupe pas les virages.
+	# La courbure d'anticipation pèse plus que celle de la position : on
+	# tourne assez tôt à l'entrée et on ne relâche pas trop tôt en sortie
+	# (sinon la voiture élargit).
+	# L'angle corrigé est celui de la vitesse : c'est la trajectoire
+	# réelle qui doit suivre la ligne, pas seulement le nez de la voiture.
 	var grip_lag := 1.0 / maxf(_grip_at(speed), 0.5)
-	var preview_index := _index + int(speed * (STEER_PREVIEW_TIME + GRIP_LAG_FACTOR * grip_lag) / RacingLine.SPACING)
+	var preview_steps := maxi(
+		int(speed * (STEER_PREVIEW_TIME + GRIP_LAG_FACTOR * grip_lag) / RacingLine.SPACING),
+		0
+	)
 	var line_direction := _line.direction(_index)
 	var normal := line_direction.orthogonal()
 	var lateral_error := (position - _line.point(_index)).dot(normal) - _lateral_offset
 	var heading_error := wrapf(car.global_rotation - line_direction.angle(), -PI, PI)
+	var velocity_error := heading_error
+
+	if speed > 120.0:
+		velocity_error = wrapf(car.velocity.angle() - line_direction.angle(), -PI, PI)
 
 	if absf(lateral_error) < TRACKING_MAX_ERROR and absf(heading_error) < TRACKING_MAX_ANGLE:
 		var preview := clampf(TRACKING_BASE + TRACKING_SPEED * speed, TRACKING_BASE, TRACKING_MAX)
-		path_curvature = (
-			_line.signed_curvature_at(preview_index)
-			+ 2.0 * lateral_error / (preview * preview)
-			- 2.0 * sin(heading_error) / preview
+		var feedforward := (
+			0.25 * _line.signed_curvature_at(_index)
+			+ 0.75 * _line.signed_curvature_at(_index + preview_steps)
 		)
 
-	var steer_angle := atan(path_curvature * car.wheel_base)
+		path_curvature = (
+			feedforward
+			+ 1.0 * lateral_error / (preview * preview)
+			- 2.0 * sin(velocity_error) / preview
+		)
+
+	# Glisse : la vitesse réelle a un angle de dérive par rapport à
+	# l'orientation ; le braquage doit en tenir compte pour que la
+	# trajectoire (et non le cap) suive la courbure voulue.
+	var cos_slip := 1.0
+
+	if speed > 120.0:
+		cos_slip = clampf(car.velocity.normalized().dot(Vector2.RIGHT.rotated(car.global_rotation)), 0.35, 1.0)
+
+	var steer_angle := atan(path_curvature * car.wheel_base / cos_slip)
 	var response := _steering_response(speed) * ASPHALT_UNDERSTEER
 	var steer := steer_angle / maxf(car.max_steer_angle * response, 0.01)
 

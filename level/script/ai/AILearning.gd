@@ -46,7 +46,7 @@ static var _versions: Dictionary = {}
 ## Génération de l'apprentissage : un changement de comportement de l'IA
 ## rend l'ancien inutilisable (ralentissements à contretemps). Les clés
 ## d'une autre génération sont ignorées, sans rien effacer.
-const GENERATION := 2
+const GENERATION := 3
 
 
 static func make_key(track_path: String, car_id: String) -> String:

@@ -10,13 +10,13 @@ const CHAPTERS := [
 		"group": "D",
 		"difficulty": RaceConfig.AIPilot.NOVICE,
 		"duels": [
-			{"driver": "gaspard", "track": 0, "laps": 3, "reward_track": 1},
-			{"driver": "samuel", "track": 1, "laps": 5, "reward_track": 2},
-			{"driver": "abel", "track": 2, "laps": 5, "reward_track": 4},
-			{"driver": "livia", "track": 4, "laps": 3}
+			{"driver": "gaspard", "track": 0, "laps": 2, "reward_track": 1},
+			{"driver": "samuel", "track": 1, "laps": 3, "reward_track": 2},
+			{"driver": "abel", "track": 2, "laps": 3, "reward_track": 4},
+			{"driver": "livia", "track": 4, "laps": 2}
 		],
 		"championship": "no_stop",
-		"championship_laps": [3, 5, 5, 3],
+		"championship_laps": [3, 4, 4, 3],
 		"reward_car": "dacia"
 	},
 	{
@@ -24,10 +24,10 @@ const CHAPTERS := [
 		"group": "D",
 		"difficulty": RaceConfig.AIPilot.MEDIUM,
 		"duels": [
-			{"driver": "gabin", "track": 0, "laps": 4},
-			{"driver": "yanis", "track": 4, "laps": 4},
-			{"driver": "lenny", "track": 1, "laps": 7},
-			{"driver": "axel", "track": 2, "laps": 7}
+			{"driver": "gabin", "track": 0, "laps": 3},
+			{"driver": "yanis", "track": 4, "laps": 3},
+			{"driver": "lenny", "track": 1, "laps": 4},
+			{"driver": "axel", "track": 2, "laps": 4}
 		],
 		"championship": "pit_stops",
 		"championship_laps": [4, 7, 7, 4],
@@ -218,10 +218,10 @@ static func get_events() -> Array[Dictionary]:
 			"group": String(chapter["group"]),
 			"difficulty": int(chapter["difficulty"]),
 			"driver_id": "",
-			"track_id": CHAMPIONSHIP_TRACK_ORDER[0],
+			"track_id": CHAMPIONSHIP_TRACK_ORDER.pick_random(),
 			"lap_count": 0,
 			"tire_wear": false,
-			"title": "Gagner le championnat élimination (%d points)" % ELIMINATION_TARGET_SCORE,
+			"title": "Gagner la course à élimination (%d points)" % ELIMINATION_TARGET_SCORE,
 			"reward_car": "",
 			"reward_track": -1,
 			"previous_event_id": previous_event_id
