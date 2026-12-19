@@ -226,6 +226,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	waiting_action = ""
 
 	_refresh_controls()
+	get_viewport().set_input_as_handled()
+
+
+func is_waiting_for_binding() -> bool:
+	return waiting_for_binding
 
 
 func _on_reset_pressed() -> void:

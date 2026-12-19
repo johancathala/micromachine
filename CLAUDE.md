@@ -12,7 +12,7 @@ Skill de référence pour les patrons Godot : `.claude/skills/godot-gdscript-pat
 | `level/map/` | **Cartes** : décor et physique d'un lieu (tuiles, obstacles, eau). Aucune logique de course. Aujourd'hui : Brissac. |
 | `level/track/` | **Circuits** : intègrent une carte (nœud nommé d'après le lieu, ex. « Brissac ») et portent leur logique : `Sections`, `SpawnPoints`, `PitStop` (zones d'arrêt), `PitLane` (vitesse limitée), `RaceStartLightsMap`, `RacingLine` (facultatif). Catalogue : `TrackCatalog.gd`. |
 | `level/script/` | Course : `RaceController`, `TrackProgress` (parcours A*), stand (`PitStopManager`, `PitStop`, `PitLane`), élimination, fantômes. |
-| `level/script/ai/` | IA : `AIDriver` (pilote, garde-fou anti-collision, erreurs selon le niveau), `AIDriverRoster` (24 pilotes nommés : 8 par niveau, un par style), `AIStyle` (styles de pilotage), `RacingLine` (trajectoire), `AIPitStrategy` (pneus), `AILearning` + `ai_learning.json` (virages appris ; `GENERATION` à incrémenter quand le comportement de l'IA change). |
+| `level/script/ai/` | IA : `AIDriver` (pilote, garde-fou anti-collision, erreurs selon le niveau), `AIDriverRoster` (24 pilotes nommés : 8 par niveau, un par style), `AIStyle` (styles de pilotage), `RacingLine` (trajectoire), `AIPitStrategy` (pneus), `AILearning` + `ai_learning.json` (virages appris et allure calibrée par circuit/voiture ; `GENERATION` à incrémenter quand le comportement de l'IA change). |
 | `perso/car/` | Voiture (`Car.gd`) et définitions (`definition/*.tres`) : groupe de performance (D à S) et déblocage en carrière (`unlocked_by_default`, `SaveManager.unlock_car`). |
 | `ui/` | Menus. Parcours de course : Mode (`RaceModeSelect`) → Joueurs (`CarSelection`) → IA (`AISetup`, classique et élimination) → Circuit (`RaceSetup`) → Course. Le programme peut répéter un circuit; en classique, chaque épreuve conserve son propre nombre de tours. Un programme vide bloque le départ. Plusieurs épreuves forment un championnat avec classement cumulé. |
 | `ui/script/career/` | Carrière : `CareerCatalog` porte l'ordre et les paramètres des épreuves; `CareerHome`, `CareerCreate` et `CareerEvents` gèrent plusieurs carrières sauvegardées et leur carrousel. Les courses réutilisent `RaceConfig`, `CarSelection`, `RaceSetup` et les récapitulatifs existants. |
@@ -71,6 +71,15 @@ godot --headless --fixed-fps 60 --path . -s tools/ai/train_ai.gd -- \
   --track=res://level/track/Track03.tscn \
   --cars=dacia,f1,ferrari,laguna,police,clio \
   --laps=16 --difficulty=2
+```
+
+Pour calibrer l'allure Expert d'une voiture à partir d'un chrono cible,
+préciser une seule voiture et un seul style (par exemple `metronome`) :
+	```bash
+godot --headless --fixed-fps 60 --path . -s tools/ai/train_ai.gd -- \
+  --track=res://level/track/Track03.tscn \
+  --cars=saxo_bic --styles=metronome \
+  --laps=3 --difficulty=2 --target-lap-time=33.212
 ```
 
 ## Données du joueur

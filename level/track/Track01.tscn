@@ -20,6 +20,12 @@ size = Vector2(408, 433)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pitlane"]
 size = Vector2(668, 3037)
 
+[sub_resource type="Curve2D" id="Curve2D_de7g6"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 759.49365, 2803.5088, 0, 0, 0, 0, 751.3291, 2776.3682, 0, 0, 0, 0, 740.0243, 2746.5137, 0, 0, 0, 0, 723.06714, 2709.6028, 0, 0, 0, 0, 703.5978, 2668.892, 0, 0, 0, 0, 682.8723, 2633.067, 0, 0, 0, 0, 642.04944, 2574.4434, 0, 0, 0, 0, 559.1477, 2460.4536, 0, 0, 0, 0, 466.19714, 2317.1523, 0, 0, 0, 0, 374.50275, 2181.4502, 0, 0, 0, 0, 346.24075, 2132.5974, 0, 0, 0, 0, 334.30792, 2104.914, 0, 0, 0, 0, 328.65552, 2081.5732, 0, 0, 0, 0, 331.16772, 981.3004, 0, 0, 0, 0, 329.91162, 768.51953, 0, 0, 0, 0, 331.16772, 668.6427, 0, 0, 0, 0, 326.14337, 614.90466, 0, 0, 0, 0, 318.60684, 580.70776, 0, 0, 0, 0, 304.78986, 545.968, 0, 0, 0, 0, 289.7168, 504.71454, 0, 0, 0, 0, 273.38766, 466.17517, 0, 0, 0, 0, 260.19873, 438.49194, 0, 0, 0, 0, 144.63866, 257.7367, 0, 0, 0, 0, 55.652725, 123.94983, 0, 0, 0, 0, 0.81658936, 44.412964, 0, 0, 0, 0, -83.34131, -36.465576, 0, 0, 0, 0, -190.10876, -113.00159, 0, 0, 0, 0, -369.1013, -216.67798, 0, 0, 0, 0, -472.72855, -292.12842)
+}
+point_count = 29
+
 [node name="BrissacClassique" type="Node2D" unique_id=1561549427]
 y_sort_enabled = true
 
@@ -71,7 +77,7 @@ scale = Vector2(2.4401205, -4.9975715)
 section_id = 3
 
 [node name="RespawnPoint" type="Marker2D" parent="Sections/Section03" unique_id=66882476]
-position = Vector2(212.28493, -0.064962864)
+position = Vector2(280.72766, -1.4220768)
 rotation = -1.5678596
 
 [node name="Section04" parent="Sections" unique_id=658516467 instance=ExtResource("9_qiq11")]
@@ -91,7 +97,7 @@ scale = Vector2(2.4401205, -4.997572)
 section_id = 5
 
 [node name="RespawnPoint" type="Marker2D" parent="Sections/Section05" unique_id=1900511017]
-position = Vector2(196.41113, -0.36299372)
+position = Vector2(208.73123, -0.5861652)
 rotation = -1.5678596
 
 [node name="Section06" parent="Sections" unique_id=475067875 instance=ExtResource("9_qiq11")]
@@ -101,7 +107,7 @@ scale = Vector2(5.4608603, -2.383988)
 section_id = 6
 
 [node name="RespawnPoint" type="Marker2D" parent="Sections/Section06" unique_id=278899997]
-position = Vector2(239.88416, -206.41382)
+position = Vector2(186.96674, -17.41269)
 rotation = 4.3958855
 
 [node name="Section07" parent="Sections" unique_id=1358750070 instance=ExtResource("9_qiq11")]
@@ -233,3 +239,8 @@ shape = SubResource("RectangleShape2D_pitlane")
 
 [node name="RacingLine" type="Path2D" parent="." unique_id=1663496204]
 curve = ExtResource("7_de7g6")
+
+[node name="PitStopLine" type="Path2D" parent="." unique_id=1823722427]
+position = Vector2(-435.30023, -2307.8206)
+scale = Vector2(1.5922452, 1.8422701)
+curve = SubResource("Curve2D_de7g6")

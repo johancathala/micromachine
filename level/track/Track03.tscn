@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bccf5ygro7jqh" path="res://level/script/PitStop.gd" id="4_j5m1u"]
 [ext_resource type="PackedScene" uid="uid://c1sce1qwjlpns" path="res://level/scene/Baril_toxic.tscn" id="5_ps6sn"]
 [ext_resource type="Script" uid="uid://bu8b5jqrgamk7" path="res://level/script/PitLane.gd" id="8_hge21"]
-[ext_resource type="Curve2D" path="res://level/track/lines/Track03_racing_line.tres" id="9_3t3hg"]
+[ext_resource type="Curve2D" uid="uid://b0xa6g23fv8yv" path="res://level/track/lines/Track03_racing_line.tres" id="9_3t3hg"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_6g8tl"]
 a = Vector2(440, 2)
@@ -73,6 +73,12 @@ size = Vector2(403, 411)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wgrd"]
 size = Vector2(552, 3061)
+
+[sub_resource type="Curve2D" id="Curve2D_3t3hg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -5575, -7505, 0, 0, 0, 0, -5014, -7250, 0, 0, 0, 0, -3997, -6842, 0, 0, 0, 0, -2882, -6413, 0, 0, 0, 0, -2524, -6312, 0, 0, 0, 0, -2401, -6284, 0, 0, 0, 0, -2307, -6255, 0, 0, 0, 0, -2238, -6227, 0, 0, 0, 0, -2168, -6180, 0, 0, 0, 0, -2118, -6130, 0, 0, 0, 0, -2085, -6076, 0, 0, 0, 0, -2064, -6015, 0, 0, 0, 0, -2050, -5968, 0, 0, 0, 0, -2038, -5909, 0, 0, 0, 0, -2031, -5838, 0, 0, 0, 0, -2031, -3228, 0, 0, 0, 0, -2031, -2859, 0, 0, 0, 0, -2034, -2656, 0, 0, 0, 0, -2036, -2428, 0, 0, 0, 0, -2028, -2295, 0, 0, 0, 0, -2020, -2225, 0, 0, 0, 0, -2008, -2162, 0, 0, 0, 0, -1994, -2110, 0, 0, 0, 0, -1978, -2060, 0, 0, 0, 0, -1950, -2007, 0, 0, 0, 0, -1915, -1957, 0, 0, 0, 0, -1868, -1909, 0, 0, 0, 0, -1789, -1846, 0, 0, 0, 0, -1654, -1756)
+}
+point_count = 29
 
 [node name="BrissacPaddock2" type="Node2D" unique_id=168625439]
 
@@ -342,3 +348,6 @@ shape = SubResource("RectangleShape2D_8wgrd")
 
 [node name="RacingLine" type="Path2D" parent="." unique_id=1965587932]
 curve = ExtResource("9_3t3hg")
+
+[node name="PitStopLine" type="Path2D" parent="." unique_id=1450894140]
+curve = SubResource("Curve2D_3t3hg")

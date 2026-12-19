@@ -144,13 +144,14 @@ func _add_cell(
 
 func _set_focus() -> void:
 	var buttons: Array[Control] = [main_menu_button]
+	var initial_focus: Control = main_menu_button
 
 	if continue_button.visible:
 		buttons.append(continue_button)
+		initial_focus = continue_button
 
 	focus_manager.set_horizontal_navigation(buttons, false)
-	focus_manager.set_neighbors(main_menu_button, null, null, null, continue_button if continue_button.visible else null)
-	focus_manager.set_neighbors(continue_button, null, null, main_menu_button)
+	focus_manager.set_focus.call_deferred(initial_focus)
 
 
 func _on_continue_pressed() -> void:

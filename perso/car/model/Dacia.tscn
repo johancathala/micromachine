@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dmvy2ulhbyxks" path="res://perso/car/sprite/Cars_32x32/Car_3_32x32_5.png" id="2_ct1p7"]
 [ext_resource type="AudioStream" uid="uid://da5esuwqgoelq" path="res://perso/car/sound/VEHSkid_Crissement de pneus 3 (ID 2370)_LaSonotheque.fr.wav" id="3_ct1p7"]
 [ext_resource type="AudioStream" uid="uid://ha6asmjf6ppy" path="res://effects/sound/engine_idle/Low Motorcycle.mp3" id="4_ct1p7"]
+[ext_resource type="AudioStream" uid="uid://bfm18avhr1vbm" path="res://effects/sound/engine_acc/Low Motorcycle.mp3" id="5_ct1p7"]
 [ext_resource type="AudioStream" uid="uid://c0tyioel1j1qp" path="res://effects/sound/engine_max/Low Motorcycle.mp3" id="6_miklj"]
 [ext_resource type="AudioStream" uid="uid://d2eeedikbxqea" path="res://perso/car/sound/4_crash.mp3" id="7_y055a"]
 
@@ -107,7 +108,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="CarModel2" unique_id=1257048408 instance=ExtResource("1_hj4m8")]
+[node name="CarModel" unique_id=1257048408 instance=ExtResource("1_hj4m8")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Body" parent_id_path=PackedInt32Array(1345352734) index="0" unique_id=1567256566]
 position = Vector2(-14, 0)
@@ -115,8 +116,6 @@ rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_rx3l1")
 animation = &"down"
 autoplay = "down"
-frame = 4
-frame_progress = 0.10763466
 
 [node name="SkidSound" type="AudioStreamPlayer2D" parent="." index="1" unique_id=915678056]
 stream = ExtResource("3_ct1p7")
@@ -129,7 +128,7 @@ max_distance = 1600.0
 parameters/looping = true
 
 [node name="EngineRunningSound" type="AudioStreamPlayer2D" parent="." index="3" unique_id=279337395]
-stream = ExtResource("4_ct1p7")
+stream = ExtResource("5_ct1p7")
 volume_db = 10.0
 max_distance = 4096.0
 parameters/looping = false

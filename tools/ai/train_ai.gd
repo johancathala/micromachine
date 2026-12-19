@@ -35,13 +35,26 @@ func _initialize() -> void:
 	var cars: Array = args.get("cars", DEFAULT_CARS)
 	var laps: int = int(args.get("laps", 12))
 	var difficulty: int = int(args.get("difficulty", 2))
+	var target_lap_time: float = float(args.get("target-lap-time", 0.0))
 	var output: String = args.get("output", "res://level/script/ai/ai_learning.json")
 	var seed_path: String = args.get("seed", "")
 	var learn: bool = String(args.get("learn", "1")) != "0"
 	var styles: Array = args.get("styles", _all_styles())
 
 	if track_path.is_empty():
-		printerr("Usage: godot --headless --fixed-fps 60 --path . -s tools/ai/train_ai.gd -- --track=res://level/track/Track02.tscn [--cars=dacia,f1] [--styles=equilibre,agressif] [--laps=12] [--difficulty=2] [--output=res://level/script/ai/ai_learning.json]")
+		printerr("Usage: godot --headless --fixed-fps 60 --path . -s tools/ai/train_ai.gd -- --track=res://level/track/Track02.tscn [--cars=dacia,f1] [--styles=equilibre,agressif] [--laps=12] [--difficulty=2] [--target-lap-time=33.212] [--output=res://level/script/ai/ai_learning.json]")
+		quit(1)
+		return
+
+	if target_lap_time > 0.0 and (
+		cars.size() != 1
+		or styles.size() != 1
+		or difficulty != 2
+		or laps <= 0
+		or String(cars[0]).strip_edges().is_empty()
+		or String(styles[0]).strip_edges().is_empty()
+	):
+		printerr("La calibration exige une voiture, un style, au moins un tour et --difficulty=2 (Expert).")
 		quit(1)
 		return
 
@@ -71,6 +84,15 @@ func _initialize() -> void:
 	track_root.name = "Track"
 	world.add_child(track_root)
 	track_root.add_child(track)
+	# Le banc d'essai mesure la distance et n'a pas de RaceController.
+	for section_node in track.find_children("*", "Area2D", true, false):
+		var section_script := section_node.get_script() as Script
+
+		if (
+			section_script != null
+			and section_script.resource_path == "res://level/script/RaceSection.gd"
+		):
+			(section_node as Area2D).monitoring = false
 
 	var cars_root := Node2D.new()
 	cars_root.name = "Cars"
@@ -92,6 +114,20 @@ func _initialize() -> void:
 		printerr("Pas de trajectoire pour " + track_path)
 		quit(1)
 		return
+
+	if track.get_node_or_null("PitStopLine") != null:
+		var pit_route: Dictionary = progress.build_pit_route(track, line.points)
+
+		if pit_route.is_empty() or String(pit_route.get("source", "")) != "PitStopLine":
+			printerr("PitStopLine inutilisable sur " + track_path)
+			quit(1)
+			return
+
+		var pit_points: PackedVector2Array = pit_route["points"]
+		print("Trajet au stand : %d points, arrêt au point %d" % [
+			pit_points.size(),
+			int(pit_route["stop_index"])
+		])
 
 	print("Trajectoire : %s (%d points, %d px)" % [line.source, line.points.size(), line.length])
 	print("Styles : %s | tours : %d | difficulté : %d" % [", ".join(PackedStringArray(styles)), laps, difficulty])
@@ -120,10 +156,18 @@ func _initialize() -> void:
 
 			# Graine stable : même style = même trajectoire d'un essai à l'autre.
 			var style_seed := hash("%s|%s" % [car_id, style_id]) & 0x7fffffff
-			var stats: Dictionary = await _train_car(
-				track_path, cars_root, skid_marks, line, car_id, style_id,
-				style_seed, spawn, target_distance, difficulty, laps, learn
-			)
+			var stats: Dictionary
+			if target_lap_time > 0.0:
+				stats = await _calibrate_pace(
+					track_path, cars_root, skid_marks, line, progress, car_id, style_id,
+					style_seed, spawn, target_distance, difficulty, laps,
+					target_lap_time
+				)
+			else:
+				stats = await _train_car(
+					track_path, cars_root, skid_marks, line, progress, car_id, style_id,
+					style_seed, spawn, target_distance, difficulty, laps, learn
+				)
 
 			total_crashes += int(stats["crashes"])
 			total_learned += int(stats["learned"])
@@ -158,6 +202,7 @@ func _train_car(
 	cars_root: Node,
 	skid_marks: Node,
 	line,
+	track_progress,
 	car_id: String,
 	style_id: String,
 	style_seed: int,
@@ -184,7 +229,9 @@ func _train_car(
 	car.set_can_move(true)
 
 	var driver = AIDriverScript.new(car, line, difficulty, track_path)
-	driver.learning_key = AILearningScript.make_key(track_path, car_id) if learn else ""
+	driver.learning_key = AILearningScript.make_key(track_path, car_id)
+	driver.learning_enabled = learn
+	driver.progress = track_progress
 	driver.lap_count = 0
 	driver.set_style(style_id, style_seed)
 	car.ai_driver = driver
@@ -237,6 +284,75 @@ func _train_car(
 	car.ai_driver = null
 	car.queue_free()
 	await physics_frame
+	return stats
+
+
+func _calibrate_pace(
+	track_path: String,
+	cars_root: Node,
+	skid_marks: Node,
+	line,
+	track_progress,
+	car_id: String,
+	style_id: String,
+	style_seed: int,
+	spawn: Transform2D,
+	target_distance: float,
+	difficulty: int,
+	laps: int,
+	target_lap_time: float
+) -> Dictionary:
+	var key: String = AILearningScript.make_key(track_path, car_id)
+	var original_factor: float = AILearningScript.pace_factor(key)
+	var pace_factor := original_factor
+	var stats := _empty_stats()
+	var measured_time := 0.0
+
+	for attempt in range(6):
+		AILearningScript.set_pace_factor(key, pace_factor)
+		stats = await _train_car(
+			track_path, cars_root, skid_marks, line, track_progress, car_id, style_id,
+			style_seed, spawn, target_distance, difficulty, laps, false
+		)
+		measured_time = float(stats["frames"]) / 60.0 / float(laps)
+		print("[calibration] essai %d : %.3f s/tour, cible %.3f s, facteur %.3f" % [
+			attempt + 1, measured_time, target_lap_time, pace_factor,
+		])
+
+		if bool(stats["guard_hit"]):
+			AILearningScript.set_pace_factor(key, original_factor)
+			printerr("[calibration] entraînement incomplet, facteur précédent conservé.")
+			return stats
+
+		if absf(measured_time - target_lap_time) <= target_lap_time * 0.01:
+			break
+
+		var next_factor := clampf(
+			pace_factor * measured_time / target_lap_time,
+			AILearningScript.MIN_PACE_FACTOR,
+			AILearningScript.MAX_PACE_FACTOR
+		)
+		if is_equal_approx(next_factor, pace_factor):
+			break
+		pace_factor = next_factor
+
+	AILearningScript.set_pace_factor(key, pace_factor)
+	stats = await _train_car(
+		track_path, cars_root, skid_marks, line, track_progress, car_id, style_id,
+		style_seed, spawn, target_distance, difficulty, laps, false
+	)
+	measured_time = float(stats["frames"]) / 60.0 / float(laps)
+	if bool(stats["guard_hit"]):
+		AILearningScript.set_pace_factor(key, original_factor)
+		printerr("[calibration] vérification incomplète, facteur précédent conservé.")
+		return stats
+
+	AILearningScript._save()
+	print("[calibration] facteur retenu %.3f (%.3f s/tour, cible %.3f s)" % [
+		pace_factor, measured_time, target_lap_time,
+	])
+	if absf(measured_time - target_lap_time) > target_lap_time * 0.01:
+		printerr("[calibration] cible non atteinte à 1 %% près après six ajustements.")
 	return stats
 
 
@@ -313,6 +429,8 @@ func _parse_args() -> Dictionary:
 			out[key] = value.split(",", false)
 		elif key == "laps" or key == "difficulty":
 			out[key] = int(value)
+		elif key == "target-lap-time":
+			out[key] = float(value)
 		else:
 			out[key] = value
 	return out

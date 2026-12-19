@@ -11,6 +11,30 @@ font_names = PackedStringArray("Impact")
 default_font = SubResource("SystemFont_pw13x")
 default_font_size = 40
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_add_track"]
+bg_color = Color(1, 0.76, 0.05, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.3, 0.02, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_add_track_pressed"]
+bg_color = Color(0.94, 0.48, 0.04, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.3, 0.02, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_add_track_hover"]
+bg_color = Color(1, 0.86, 0.22, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.3, 0.02, 1)
+
 [node name="RaceSetup" type="Control" unique_id=1321216319]
 layout_mode = 3
 anchors_preset = 15
@@ -89,6 +113,19 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="AddTrackButton" type="Button" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox" unique_id=74635099 groups=["audio_confirm"]]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.16, 0.09, 0.01, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.09, 0.01, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.09, 0.01, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_add_track")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_add_track_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_add_track_hover")
+text = "AJOUTER LE CIRCUIT SÉLECTIONNÉ"
+
 [node name="ChampionshipPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox" unique_id=403599032]
 layout_mode = 2
 
@@ -114,11 +151,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Barème : 10 / 8 / 6 / 5 / 4 / 3 / 2 / 1 points, puis 0."
 horizontal_alignment = 1
-
-[node name="AddTrackButton" type="Button" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox" unique_id=74635099 groups=["audio_confirm"]]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "AJOUTER LE CIRCUIT SÉLECTIONNÉ"
 
 [node name="TrackListScroll" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MainContent/SettingsPanel/SettingsMargin/SettingsVBox/ChampionshipPanel/ChampionshipMargin/ChampionshipVBox" unique_id=1837244980]
 custom_minimum_size = Vector2(0, 130)

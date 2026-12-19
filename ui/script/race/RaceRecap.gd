@@ -59,6 +59,7 @@ func _ready() -> void:
 				track_selection_button.disabled = true
 
 			restart_button.hide()
+			main_menu_button.hide()
 			track_selection_button.text = "CLASSEMENT DU CHAMPIONNAT ›"
 		elif race_config.is_career():
 			career_summary = (
@@ -66,6 +67,7 @@ func _ready() -> void:
 				if race_config.race_completed
 				else "Course interrompue — aucun résultat de carrière n'a été enregistré."
 			)
+			track_selection_button.hide()
 			main_menu_button.text = "RETOUR À LA CARRIÈRE"
 
 		BestTimesManager.save_race_results(
@@ -132,8 +134,7 @@ func set_focus() -> void:
 			main_menu_button,
 			track_selection_button
 		], false)
-		focus_manager.set_neighbors(main_menu_button, null, null, null, track_selection_button)
-		focus_manager.set_neighbors(track_selection_button, null, null, main_menu_button)
+		focus_manager.set_focus(track_selection_button)
 		return
 
 	focus_manager.set_vertical_navigation([
@@ -141,9 +142,11 @@ func set_focus() -> void:
 		main_menu_button
 	])
 	
-	focus_manager.set_neighbors(main_menu_button,null,null,restart_button,track_selection_button)
-	focus_manager.set_neighbors(track_selection_button,null,null,main_menu_button,restart_button)
-	focus_manager.set_neighbors(restart_button,null,null,track_selection_button,main_menu_button)
+	focus_manager.set_horizontal_navigation([
+			main_menu_button,
+			track_selection_button,
+			restart_button
+		], false)
 
 
 func _build_results() -> void:

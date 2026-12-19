@@ -123,8 +123,8 @@ const POSITION_UPDATE_INTERVAL := 0.2
 # dans la course (progression le long du circuit, record jamais
 # amélioré de AI_STUCK_MIN_PROGRESS section) pendant AI_STUCK_TIME s
 # explose et réapparaît à son dernier point de passage. Les
-# allers-retours sur place ne comptent donc pas. Sauf arrêt au stand,
-# fantôme, course finie, et élimination (une explosion y vaut
+# allers-retours sur place ne comptent donc pas. Sauf trajet ou arrêt au
+# stand, fantôme, course finie, et élimination (une explosion y vaut
 # élimination).
 const AI_STUCK_TIME := 3.0
 const AI_STUCK_MIN_PROGRESS := 0.05
@@ -149,6 +149,7 @@ func _check_stuck_ai(delta: float) -> void:
 			or car._respawning
 			or not car.car_can_move
 			or (pit_stops != null and pit_stops.is_in_pit(state))
+			or (car.ai_driver != null and car.ai_driver.is_on_pit_route())
 		):
 			_ai_anchors.erase(state.participant_id)
 			continue
@@ -367,7 +368,12 @@ func _get_pit_route() -> Dictionary:
 
 	if race_config.uses_tire_wear() and _ensure_racing_line():
 		_pit_route = track_progress.build_pit_route(race_world.current_track, racing_line.points)
-		print("IA : passage au stand %s" % ("calculé" if not _pit_route.is_empty() else "introuvable"))
+		var route_source := (
+			String(_pit_route.get("source", "calculé"))
+			if not _pit_route.is_empty()
+			else "introuvable"
+		)
+		print("IA : passage au stand %s" % route_source)
 
 	return _pit_route
 
@@ -794,6 +800,9 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event.is_echo():
+		return
+
+	if race_is_paused and is_instance_valid(controls_instance):
 		return
 
 	if not can_pause or race_state == RaceState.FINISHED:
@@ -1914,7 +1923,9 @@ func _finish_race() -> void:
 	
 	for state in participants:
 
-		if state.car != null:
+		# Ceux qui ont déjà fini ont explosé à leur passage : pas de
+		# seconde explosion sur la ligne d'arrivée.
+		if state.car != null and not state.finished:
 			state.car.explosion()
 
 	# On fige le classement final.

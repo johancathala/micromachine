@@ -66,6 +66,7 @@ func _ready() -> void:
 		previous_button,
 		next_button,
 	])
+	focus_manager.set_focus(start_button)
 
 
 func _first_unwon_available_event_index() -> int:
